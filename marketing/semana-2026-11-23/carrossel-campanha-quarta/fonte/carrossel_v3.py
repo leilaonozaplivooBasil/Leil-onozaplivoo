@@ -44,16 +44,16 @@ def fita(b, cx, cy, w, h, t1, t2):   # faixa escura com pontas recortadas (como 
     e = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(e); n = 26
     d.polygon([(0, 0), (w, 0), (w - n, h / 2), (w, h), (0, h), (n, h / 2)], fill=VE); d.line([(n + 10, 10), (w - n - 10, 10)], fill=NEON, width=3); d.line([(n + 10, h - 10), (w - n - 10, h - 10)], fill=NEON, width=3)
     d.text((w / 2, h * .34), t1, font=F('Black', 46), fill=BR, anchor='mm'); d.text((w / 2, h * .7), t2, font=F('Black', 52), fill=NEON, anchor='mm'); cola(b, e, cx, cy, -3)
-def celular(w=470, h=900):
+def celular(w=470, h=900, preco='R$ 1,97', vendo='248 vendo'):
     e = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(e)
     d.rounded_rectangle((0, 0, w, h), 70, fill=(196, 214, 204)); d.rounded_rectangle((8, 8, w - 8, h - 8), 64, fill=(22, 40, 30))
     sx0, sy0, sx1, sy1 = 24, 24, w - 24, h - 24; scr = Image.new('RGBA', (sx1 - sx0, sy1 - sy0)); ds = ImageDraw.Draw(scr); sw, sh = scr.size
     for yy in range(sh): ds.line([(0, yy), (sw, yy)], fill=(int(236 - yy * .03), int(248 - yy * .02), int(240 - yy * .03)))
     ds.rounded_rectangle((sw / 2 - 70, 14, sw / 2 + 70, 52), 19, fill=(22, 40, 30)); ds.text((40, 34), '20:00', font=F('Bold', 24), fill=VE, anchor='lm')
     ds.rounded_rectangle((24, 78, 176, 124), 23, fill=(226, 52, 52)); ds.ellipse((40, 94, 54, 108), fill=BR); ds.text((110, 101), 'AO VIVO', font=F('Black', 24), fill=BR, anchor='mm')
-    ds.rounded_rectangle((188, 78, 330, 124), 23, fill=(205, 228, 214)); ds.text((259, 101), '248 vendo', font=F('Bold', 24), fill=VE, anchor='mm')
+    ds.rounded_rectangle((188, 78, 330, 124), 23, fill=(205, 228, 214)); ds.text((259, 101), vendo, font=F('Bold', 24), fill=VE, anchor='mm')
     gi = gta(250); scr.alpha_composite(gi, ((sw - gi.width) // 2, 150)); y0 = 150 + gi.height + 24
-    ds.text((sw / 2, y0 + 10), 'LANCE ATUAL', font=F('Bold', 24), fill=VM, anchor='mm'); ds.text((sw / 2, y0 + 62), 'R$ 1,97', font=F('Black', 72), fill=VE, anchor='mm')
+    ds.text((sw / 2, y0 + 10), 'LANCE ATUAL', font=F('Bold', 24), fill=VM, anchor='mm'); ds.text((sw / 2, y0 + 62), preco, font=F('Black', 72), fill=VE, anchor='mm')
     ds.rounded_rectangle((30, y0 + 112, sw - 30, y0 + 176), 32, fill=(30, 160, 90)); ds.text((sw / 2, y0 + 144), 'DAR LANCE', font=F('Black', 32), fill=BR, anchor='mm')
     m = Image.new('L', scr.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, sw - 1, sh - 1), 50, fill=255); e.paste(scr, (sx0, sy0), m); return e
 def bolha_coment(emos):
