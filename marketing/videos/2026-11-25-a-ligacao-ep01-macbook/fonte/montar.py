@@ -43,7 +43,7 @@ def card_final(im, d):
     d.rectangle((0, 0, W, H), fill=(12, 62, 38, 255))
     for i in range(36): yy = 150 + i * 52; d.line((0, yy, W, yy + 40), fill=(30, 108, 66, 255), width=2)
     d.text((W / 2, 620), 'O PRÓXIMO', font=F('Black', 110), fill=BR, anchor='mm'); d.text((W / 2, 750), 'PODE SER VOCÊ', font=F('Black', 110), fill=NEON, anchor='mm')
-    d.text((W / 2, 880), 'coração verde 💚'.replace(' 💚', ''), font=F('Black', 54), fill=BR, anchor='mm')
+    d.text((W / 2, 880), 'aqui quem decide o preço é o lance', font=F('Black', 54), fill=BR, anchor='mm')
     t = 'segue pra ver a próxima ligação'; fo = F('Black', 44); w = d.textlength(t, font=fo); d.rounded_rectangle((W / 2 - w / 2 - 36, 1010, W / 2 + w / 2 + 36, 1100), 45, fill=BR); d.text((W / 2, 1055), t, font=fo, fill=VE, anchor='mm')
     lg = Image.open(f'{MK}/marca/logo-horizontal-transparente.png').convert('RGBA'); lg.thumbnail((260, 260)); im.alpha_composite(lg, (int(W / 2 - lg.width / 2), 1200))
 partes, ov, t0 = [], [], 0.0
