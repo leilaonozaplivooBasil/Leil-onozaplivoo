@@ -17,7 +17,6 @@ SEG = [(2.30, 3.00, False, [(0, .7, 'Caraca,')]),
        (22.25, 25.10, False, [(0, 2.85, 'Já arrematou uns 2, 3 produtos com a gente?')]),
        (31.05, 34.10, False, [(0, 3.05, '"Arrematei uma bike, peguei um patinete…"')]),
        (34.75, 43.96, False, [(0, 3.0, 'E agora um MacBook'), (3.0, 6.2, 'que custa uns R$ 6.000, R$ 6.500…'), (6.2, 9.21, 'arrematado por R$ 5.597!')]),
-       (43.96, 55.45, False, [(0, 4.7, 'E sábado tem leilão de PCX 0 km'), (5.5, 11.49, 'conto com o senhor pra concorrer de novo!')]),
        (56.25, 63.45, False, [(0, 3.0, 'Parabéns!'), (3.0, 7.2, 'O seu coração já é verde 💚'.replace(' 💚', ''))])]
 def png(nome, fn):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fn(im, ImageDraw.Draw(im)); im.save(f'{T}/{nome}.png'); return f'{T}/{nome}.png'
@@ -43,8 +42,8 @@ def arte_tela(im, d):   # cobre a tela da TV (nomes e %) com o "ARREMATADO" limp
 def card_final(im, d):
     d.rectangle((0, 0, W, H), fill=(12, 62, 38, 255))
     for i in range(36): yy = 150 + i * 52; d.line((0, yy, W, yy + 40), fill=(30, 108, 66, 255), width=2)
-    d.text((W / 2, 600), 'SÁBADO TEM', font=F('Black', 96), fill=BR, anchor='mm'); d.text((W / 2, 720), 'PCX 0 KM', font=F('Black', 140), fill=NEON, anchor='mm')
-    d.text((W / 2, 880), 'o próximo pode ser você', font=F('Black', 54), fill=BR, anchor='mm')
+    d.text((W / 2, 620), 'O PRÓXIMO', font=F('Black', 110), fill=BR, anchor='mm'); d.text((W / 2, 750), 'PODE SER VOCÊ', font=F('Black', 110), fill=NEON, anchor='mm')
+    d.text((W / 2, 880), 'coração verde 💚'.replace(' 💚', ''), font=F('Black', 54), fill=BR, anchor='mm')
     t = 'segue pra ver a próxima ligação'; fo = F('Black', 44); w = d.textlength(t, font=fo); d.rounded_rectangle((W / 2 - w / 2 - 36, 1010, W / 2 + w / 2 + 36, 1100), 45, fill=BR); d.text((W / 2, 1055), t, font=fo, fill=VE, anchor='mm')
     lg = Image.open(f'{MK}/marca/logo-horizontal-transparente.png').convert('RGBA'); lg.thumbnail((260, 260)); im.alpha_composite(lg, (int(W / 2 - lg.width / 2), 1200))
 partes, ov, t0 = [], [], 0.0
