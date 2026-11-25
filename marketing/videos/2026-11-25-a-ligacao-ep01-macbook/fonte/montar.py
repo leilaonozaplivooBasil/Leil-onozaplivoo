@@ -11,7 +11,7 @@ W, H = 1080, 1920; VE, VM, MENTA, BR, NEON = (10, 61, 38), (27, 122, 72), (214, 
 def sh(c): subprocess.run(c, shell=True, check=True)
 # (início, fim, cobrir_com_arte, [legendas relativas ao trecho])
 SEG = [(2.30, 3.00, False, [(0, .7, 'Caraca,')]),
-       (3.74, 5.60, False, [(0, 1.86, 'parabéns pela aquisição!')]),
+       (3.74, 6.15, False, [(0, 2.5, 'parabéns aí pela aquisição!')]),
        (6.40, 10.90, False, [(0, 2.4, 'Qual foi a sensação de ganhar?'), (3.6, 4.5, '"Foi ótimo."')]),
        (14.20, 18.60, True, [(0, 4.4, 'O senhor sempre participa dos nossos leilões')]),
        (22.25, 25.10, False, [(0, 2.85, 'Já arrematou uns 2, 3 produtos com a gente?')]),
