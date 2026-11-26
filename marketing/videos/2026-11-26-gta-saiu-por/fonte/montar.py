@@ -55,7 +55,8 @@ def salva(b):
 # 1 · gancho (2.8s): GTA VI · na loja R$ 338 (riscado) · saiu por R$ 86,47
 for i in range(int(2.8 * FPS)):
     t = i / FPS; b = BG.copy(); d = ImageDraw.Draw(b)
-    cola(b, ouro('GTA VI', F('Black', 160)), W / 2, 330, ease(t / .3))
+    d0 = ImageDraw.Draw(b); pil(d0, W / 2, 200, 'INACREDITÁVEL O LEILÃO DE ONTEM!', F('Black', 42), VERM, BR)
+    cola(b, ouro('OLHA SÓ ESSE JOGO!', F('Black', 96)), W / 2, 350, ease(t / .3))
     cola(b, G, W / 2, 820, ease(t / .35) * (1 + .03 * t), -5)
     d = ImageDraw.Draw(b)
     if t > .6:
@@ -85,6 +86,7 @@ for i in range(int(3.6 * FPS)):
             c = Image.new('RGBA', (860, 170), (0, 0, 0, 0)); dc = ImageDraw.Draw(c); dc.rounded_rectangle((0, 0, 859, 169), 40, fill=BR); dc.text((60, 85), num, font=F('Black', 110), fill=VE, anchor='lm')
             dc.text((60 + dc.textlength(num, font=F('Black', 110)) + 30, 85), txt, font=F('Black', 52), fill=VM, anchor='lm'); cola(b, c, W / 2, 820 + k * 210, ease((t - .3 - k * .3) / .25))
     if t > 1.6: d = ImageDraw.Draw(b); pil(d, W / 2, 1320, 'e saiu por R$ 86,47, ao vivo', F('Black', 50), VE, NEON, 40)
+    if t > 2.0: cola(b, ouro('ONDE VOCÊ ENCONTRA', F('Black', 84)), W / 2, 1500, ease((t - 2.0) / .25)); cola(b, ouro('UM PREÇO DESSE?', F('Black', 96)), W / 2, 1610, ease((t - 2.15) / .25))
     salva(b)
 # 5 · final (2.6s)
 for i in range(int(2.6 * FPS)):
@@ -94,6 +96,15 @@ for i in range(int(2.6 * FPS)):
     lg = Image.open(f'{MK}/marca/logo-horizontal-transparente.png').convert('RGBA'); lg.thumbnail((280, 280)); b.alpha_composite(lg, (int(W / 2 - lg.width / 2), 1120))
     salva(b)
 TT = n / FPS
-sh(f'ffmpeg -nostdin -v error -y -framerate {FPS} -i {T}/o_%04d.jpg -stream_loop -1 -i "{MUS}" -filter_complex "[1:a]atrim=0:{TT:.2f},asetpts=N/SR/TB,volume=0.85,afade=t=in:d=0.2,afade=t=out:st={TT - 0.8:.2f}:d=0.8[a]" -map 0:v -map "[a]" -c:v libx264 -pix_fmt yuv420p -crf 19 -c:a aac -b:a 160k -shortest -movflags +faststart {OUT}/GTA-VI-saiu-por-86.mp4')
+VZ = '/home/user/leilonozap/public/sala/voz/leiloeiro-'; SF = f'{MK}/videos/leila-chegou-iphone/sfx'
+FALAS = [('guerra-1', 0.15), ('dez-1', 3.6), ('dou-lhe-1', 7.2), ('dou-lhe-2', 8.6), ('dou-lhe-3', 10.0), ('vendido-2', 12.45), ('despedida-1', 18.95)]
+ins = ''.join(f' -i {VZ}{a}.mp3' for a, _ in FALAS) + f' -i {SF}/martelo.mp3 -i {SF}/whoosh.mp3 -i {SF}/whoosh.mp3 -i {SF}/whoosh.mp3'
+fc = ''.join(f'[{k + 1}:a]volume=1.6,adelay={int(t * 1000)}|{int(t * 1000)}[f{k}];' for k, (_, t) in enumerate(FALAS))
+nf = len(FALAS); fc += f'[{nf + 1}:a]volume=1.2,adelay=12350|12350[mt];' + ''.join(f'[{nf + 2 + j}:a]volume=0.6,adelay={int(x * 1000)}|{int(x * 1000)}[w{j}];' for j, x in enumerate((2.7, 10.65, 15.15)))
+fc += ''.join(f'[f{k}]' for k in range(nf)) + f'amix=inputs={nf}:normalize=0,asplit=2[voz][sc];'
+fc += f'[0:a]atrim=0:{TT:.2f},asetpts=N/SR/TB,volume=0.5,afade=t=in:d=0.3,afade=t=out:st={TT - 0.8:.2f}:d=0.8[m];[m][sc]sidechaincompress=threshold=0.02:ratio=8:attack=10:release=350[md];'
+fc += f'[voz][md][mt][w0][w1][w2]amix=inputs=6:normalize=0,alimiter=limit=0.95[a]'
+sh(f'ffmpeg -nostdin -v error -y -ss 18 -i /home/user/leilonozap/public/sala/trilha-ultimo-minuto.mp3{ins} -filter_complex "{fc}" -map "[a]" -t {TT:.2f} -ar 48000 {T}/mix.wav')
+sh(f'ffmpeg -nostdin -v error -y -framerate {FPS} -i {T}/o_%04d.jpg -i {T}/mix.wav -map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -crf 19 -c:a aac -b:a 160k -t {TT:.2f} -movflags +faststart {OUT}/GTA-VI-saiu-por-86.mp4')
 sh(f'ffmpeg -nostdin -v error -y -i {T}/o_{int(2.6 * FPS):04d}.jpg {OUT}/CAPA-gta-saiu-por.jpg')
 print('ok', round(TT, 1))
