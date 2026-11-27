@@ -57,3 +57,14 @@ d = ImageDraw.Draw(b); d.rounded_rectangle((110, 1000, W - 110, 1180), 40, fill=
 d.text((W / 2, 1050), 'LANCE INICIAL', font=F('Black', 40), fill=VM, anchor='mm'); d.text((W / 2, 1125), 'R$ 197', font=F('Black', 100), fill=VE, anchor='mm')
 pil(d, W / 2, 1270, 'o link pra participar está na mensagem ↓', F('Black', 34), VE, NEON, 34)
 salva2(b, 'VENDEDORES-iphone18-sabado')
+# versão para STATUS / stories dos vendedores (1080x1920)
+H = 1920
+for fn in ('fundo', 'cola', 'gauge'): g[fn].__globals__['H'] = 1920
+b = fundo(900); d = ImageDraw.Draw(b)
+pil(d, W / 2, 300, '● AMANHÃ, SÁBADO 28/11 · 20H', F('Black', 40), VERM, BR)
+cola(b, ouro('iPHONE 18', F('Black', 150)), W / 2, 450, sh=False); cola(b, ouro('PRO MAX', F('Black', 150)), W / 2, 600, sh=False)
+gauge(b, W / 2, 1060, 360, .15, []); cola(b, iphone(280), W / 2, 1020, -6, sh=False)
+d = ImageDraw.Draw(b); d.rounded_rectangle((110, 1290, W - 110, 1490), 40, fill=BR)
+d.text((W / 2, 1345), 'LANCE INICIAL', font=F('Black', 44), fill=VM, anchor='mm'); d.text((W / 2, 1430), 'R$ 197', font=F('Black', 110), fill=VE, anchor='mm')
+pil(d, W / 2, 1600, 'me chama que eu te mando o link', F('Black', 40), VE, NEON, 36)
+salva2(b, 'VENDEDORES-iphone18-status')
