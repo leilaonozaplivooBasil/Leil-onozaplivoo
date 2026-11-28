@@ -1,7 +1,8 @@
 # Vídeo curto do feed (28/11): "HOJE TEM LEILÃO DE iPHONE — esses aqui já encontraram dono".
 # Elisama ("é golpe?") → Murilo (17 Pro Max lacrado) → presente da filha → Elisama ("18 Pro Max") → cartão final.
 # Brutos sem legenda: ep03/proxy.mp4 e iphone3630/sdr.mp4. O clipe do Murilo tem legenda antiga: zoom 1.4 pelo alto esconde.
-import os, subprocess
+import os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from selo_hoje import adesivo
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 AQ = os.path.dirname(os.path.abspath(__file__)); OUT = f'{os.path.dirname(AQ)}/ja-tem-dono'; os.makedirs(OUT, exist_ok=True)
 MK = '/home/user/Leil-onozaplivoo/marketing'; SP = '/tmp/claude-0/-home-user/0ed67ded-c847-5a23-a4f2-d97436f79693/scratchpad'
@@ -54,14 +55,12 @@ def legenda(txt):
 def selo(txt, gancho):
     def f(d, im):
         if gancho:  # abertura: título grande
-            box = (70, 250, W - 70, 560); sombra(im, box, 40)
-            d = ImageDraw.Draw(im); d.rounded_rectangle(box, 40, fill=VE + (240,), outline=NEON + (255,), width=5)
-            d.rounded_rectangle((W / 2 - 150, 228, W / 2 + 150, 278), 25, fill=VERM)
-            d.text((W / 2, 253), '● HOJE · 20H', font=F('Black', 32), fill=BR, anchor='mm')
-            d.text((W / 2, 370), 'HOJE TEM LEILÃO', font=F('Black', 92), fill=BR, anchor='mm')
-            d.text((W / 2, 470), 'DE iPHONE', font=F('Black', 100), fill=NEON, anchor='mm')
-            box2 = (150, 590, W - 150, 680); d.rounded_rectangle(box2, 45, fill=MENTA)
-            d.text((W / 2, 635), 'esses aqui já encontraram dono 👇'.replace(' 👇', ''), font=F('Bold', 44), fill=VE, anchor='mm')
+            adesivo(im, W / 2, 330, 240, -5); d = ImageDraw.Draw(im)
+            box = (90, 515, W - 90, 605); sombra(im, box, 40); d = ImageDraw.Draw(im)
+            d.rounded_rectangle(box, 40, fill=VE + (240,), outline=NEON + (255,), width=5)
+            d.text((W / 2, 560), 'TEM LEILÃO DE iPHONE', font=F('Black', 68), fill=BR, anchor='mm')
+            box2 = (210, 2000, W - 210, 2070); d.rounded_rectangle(box2, 39, fill=MENTA)
+            d.text((W / 2, 640), 'esses aqui já encontraram dono', font=F('Black', 42), fill=BR, anchor='mm', stroke_width=5, stroke_fill=VE)
             return
         im.alpha_composite(LOGO, (W // 2 - LOGO.width // 2, 150))
         fo = F('Black', 44); tw = d.textlength(txt, font=fo); bw = tw + 150
@@ -92,20 +91,19 @@ for i, (src, a, b, vf, sl, legs) in enumerate(SEG):
 def cartao(d, im):
     for y in range(H):
         k = y / H; d.line([(0, y), (W, y)], fill=tuple(int(VM[c] * (1 - k) + VE[c] * k) for c in range(3)) + (255,))
-    im.alpha_composite(LOGO, (W // 2 - LOGO.width // 2, 260)); d = ImageDraw.Draw(im)
-    d.text((W / 2, 520), '4', font=F('Black', 330), fill=NEON, anchor='mm')
-    d.text((W / 2, 730), 'iPHONES JÁ', font=F('Black', 96), fill=BR, anchor='mm')
-    d.text((W / 2, 835), 'TÊM DONO', font=F('Black', 96), fill=BR, anchor='mm')
-    box = (110, 940, W - 110, 1040); d.rounded_rectangle(box, 50, fill=MENTA)
-    d.text((W / 2, 990), 'o próximo pode ser o seu', font=F('Bold', 50), fill=VE, anchor='mm')
-    box = (90, 1120, W - 90, 1440); sombra(im, box, 40, 140); d = ImageDraw.Draw(im)
+    im.alpha_composite(LOGO, (W // 2 - LOGO.width // 2, 200)); d = ImageDraw.Draw(im)
+    d.text((W / 2, 440), '4', font=F('Black', 330), fill=NEON, anchor='mm')
+    d.text((W / 2, 650), 'iPHONES JÁ', font=F('Black', 96), fill=BR, anchor='mm')
+    d.text((W / 2, 755), 'TÊM DONO', font=F('Black', 96), fill=BR, anchor='mm')
+    box = (110, 850, W - 110, 940); d.rounded_rectangle(box, 50, fill=MENTA)
+    d.text((W / 2, 895), 'o próximo pode ser o seu', font=F('Bold', 50), fill=VE, anchor='mm')
+    box = (90, 1240, W - 90, 1520); sombra(im, box, 40, 140); d = ImageDraw.Draw(im)
     d.rounded_rectangle(box, 40, fill=BR)
-    d.rounded_rectangle((W / 2 - 170, 1096, W / 2 + 170, 1146), 25, fill=VERM)
-    d.text((W / 2, 1121), '● HOJE · 20H', font=F('Black', 32), fill=BR, anchor='mm')
-    d.text((W / 2, 1225), 'iPHONE 18 PRO MAX', font=F('Black', 74), fill=VE, anchor='mm')
-    d.text((W / 2, 1310), 'ao vivo no Leilão no Zap', font=F('Bold', 46), fill=VM, anchor='mm')
-    d.text((W / 2, 1385), 'quem decide o preço é o seu lance', font=F('Bold', 38), fill=VE, anchor='mm')
-    d.text((W / 2, 1560), 'segue @leilaonozapoficial', font=F('Bold', 42), fill=MENTA, anchor='mm')
+    d.text((W / 2, 1335), 'iPHONE 18 PRO MAX', font=F('Black', 74), fill=VE, anchor='mm')
+    d.text((W / 2, 1415), 'ao vivo no Leilão no Zap', font=F('Bold', 46), fill=VM, anchor='mm')
+    d.text((W / 2, 1480), 'quem decide o preço é o seu lance', font=F('Bold', 38), fill=VE, anchor='mm')
+    adesivo(im, W / 2, 1105, 170, -5); d = ImageDraw.Draw(im)
+    d.text((W / 2, 1600), 'segue @leilaonozapoficial', font=F('Bold', 42), fill=MENTA, anchor='mm')
 c = png('cartao', cartao)
 sh(f'ffmpeg -nostdin -v error -y -loop 1 -framerate 30 -t {CARD} -i {c} -f lavfi -t {CARD} -i anullsrc=r=48000:cl=stereo '
    f'-vf "format=yuv420p,zoompan=z=\'1+0.04*on/{int(CARD * 30)}\':d=1:s=1080x1920:fps=30" -c:v libx264 -preset veryfast -crf 16 -c:a pcm_s16le {T}/card.mov')
