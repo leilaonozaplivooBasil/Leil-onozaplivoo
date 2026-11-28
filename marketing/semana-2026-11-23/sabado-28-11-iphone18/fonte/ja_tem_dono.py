@@ -22,6 +22,7 @@ SEG = [(ELI, 7.69, 12.0, '', 'iPHONE 18 PRO MAX', [(0, 2.9, 'É DE VERDADE? É *
        (PAI, 19.0, 21.7, '', 'VIROU PRESENTE DA FILHA', [(0, 2.7, 'AÍ, FILHA, *PRA VOCÊ!*')]),
        (ELI, 34.0, 36.3, '', 'iPHONE 18 PRO MAX', [(0, 2.3, 'É DE ÚLTIMA EDIÇÃO, UM *18 PRO MAX*')])]
 CARD = 3.6
+STATUS = 'status' in sys.argv  # versão do status do WhatsApp: pede pra responder o status
 
 def png(n, f):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); f(ImageDraw.Draw(im), im); im.save(f'{T}/{n}.png'); return f'{T}/{n}.png'
@@ -103,7 +104,11 @@ def cartao(d, im):
     d.text((W / 2, 1415), 'ao vivo no Leilão no Zap', font=F('Bold', 46), fill=VM, anchor='mm')
     d.text((W / 2, 1480), 'quem decide o preço é o seu lance', font=F('Bold', 38), fill=VE, anchor='mm')
     adesivo(im, W / 2, 1105, 170, -5); d = ImageDraw.Draw(im)
-    d.text((W / 2, 1600), 'segue @leilaonozapoficial', font=F('Bold', 42), fill=MENTA, anchor='mm')
+    if STATUS:
+        box = (90, 1560, W - 90, 1690); d.rounded_rectangle(box, 36, fill=NEON)
+        d.text((W / 2, 1605), 'RESPONDE AQUI: EU QUERO', font=F('Black', 52), fill=VE, anchor='mm')
+        d.text((W / 2, 1655), 'que a gente te manda o link do leilão', font=F('Bold', 34), fill=VE, anchor='mm')
+    else: d.text((W / 2, 1600), 'segue @leilaonozapoficial', font=F('Bold', 42), fill=MENTA, anchor='mm')
 c = png('cartao', cartao)
 sh(f'ffmpeg -nostdin -v error -y -loop 1 -framerate 30 -t {CARD} -i {c} -f lavfi -t {CARD} -i anullsrc=r=48000:cl=stereo '
    f'-vf "format=yuv420p,zoompan=z=\'1+0.04*on/{int(CARD * 30)}\':d=1:s=1080x1920:fps=30" -c:v libx264 -preset veryfast -crf 16 -c:a pcm_s16le {T}/card.mov')
@@ -122,7 +127,7 @@ fc = (f'[0:a]asplit=2[voz][sc];[1:a]atrim=0:{TT:.2f},volume=0.55,afade=t=out:st=
       f'[m][sc]sidechaincompress=threshold=0.02:ratio=10:attack=12:release=400[md];'
       f'[2:a]adelay={int(cortes[-1] * 1000 + 150)}|{int(cortes[-1] * 1000 + 150)},volume=0.9[mt];{wh}'
       f'[voz][md][mt]{mi}amix=inputs={3 + len(cortes) - 1}:normalize=0,alimiter=limit=0.95[a]')
-fin = f'{OUT}/JA-TEM-DONO-hoje-leilao-iphone.mp4'
+fin = f'{OUT}/JA-TEM-DONO-hoje-leilao-iphone{"-STATUS-whatsapp" if STATUS else ""}.mp4'
 sh(f'ffmpeg -nostdin -v error -y {ent} -filter_complex "{fc}" -map 0:v -map "[a]" -t {TT:.2f} -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p '
    f'-c:a aac -b:a 192k -movflags +faststart "{fin}"')
 print(fin, round(TT, 2))
