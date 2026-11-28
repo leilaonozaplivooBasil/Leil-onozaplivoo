@@ -22,6 +22,7 @@ SEG = [(ELI, 7.69, 12.0, '', 'iPHONE 18 PRO MAX', [(0, 2.9, 'É DE VERDADE? É *
        (PAI, 19.0, 21.7, '', 'VIROU PRESENTE DA FILHA', [(0, 2.7, 'AÍ, FILHA, *PRA VOCÊ!*')]),
        (ELI, 34.0, 36.3, '', 'iPHONE 18 PRO MAX', [(0, 2.3, 'É DE ÚLTIMA EDIÇÃO, UM *18 PRO MAX*')])]
 CARD = 3.6
+SITE = 'site' in sys.argv  # versão sem data para o site (sem abertura 'HOJE' e sem cartão final)
 STATUS = 'status' in sys.argv  # versão do status do WhatsApp: pede pra responder o status
 
 def png(n, f):
@@ -78,7 +79,7 @@ lista = []
 for i, (src, a, b, vf, sl, legs) in enumerate(SEG):
     d = b - a; ent = f'-ss {a} -t {d:.3f} -i {src} '; fc = f'[0:v]{vf + "," if vf else ""}fps=30,format=yuv420p,eq=saturation=1.08:contrast=1.03[b0];'; k = 1; u = 'b0'
     camadas = []
-    if i == 0: camadas.append((png(f's{i}g', selo('', True)), 0, 2.6)); camadas.append((png(f's{i}', selo(sl, False)), 2.6, d))
+    if i == 0 and not SITE: camadas.append((png(f's{i}g', selo('', True)), 0, 2.6)); camadas.append((png(f's{i}', selo(sl, False)), 2.6, d))
     else: camadas.append((png(f's{i}', selo(sl, False)), 0, d))
     for j, (la, lb, tx) in enumerate(legs): camadas.append((png(f'l{i}_{j}', legenda(tx)), la, min(lb, d)))
     for p, ta, tb in camadas:
@@ -127,7 +128,7 @@ fc = (f'[0:a]asplit=2[voz][sc];[1:a]atrim=0:{TT:.2f},volume=0.55,afade=t=out:st=
       f'[m][sc]sidechaincompress=threshold=0.02:ratio=10:attack=12:release=400[md];'
       f'[2:a]adelay={int(cortes[-1] * 1000 + 150)}|{int(cortes[-1] * 1000 + 150)},volume=0.9[mt];{wh}'
       f'[voz][md][mt]{mi}amix=inputs={3 + len(cortes) - 1}:normalize=0,alimiter=limit=0.95[a]')
-fin = f'{OUT}/JA-TEM-DONO-hoje-leilao-iphone{"-STATUS-whatsapp" if STATUS else ""}.mp4'
+fin = f'{OUT}/JA-TEM-DONO-hoje-leilao-iphone{"-STATUS-whatsapp" if STATUS else "-SITE-sem-data" if SITE else ""}.mp4'
 sh(f'ffmpeg -nostdin -v error -y {ent} -filter_complex "{fc}" -map 0:v -map "[a]" -t {TT:.2f} -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p '
    f'-c:a aac -b:a 192k -movflags +faststart "{fin}"')
 print(fin, round(TT, 2))
