@@ -1,4 +1,4 @@
-# Resultado do leilão do iPhone 18 Pro Max de 28/11: os 83 lances reais em balões (7 pessoas, sem nomes), ARREMATADO R$ 7.237,
+# Resultado do leilão do iPhone 18 Pro Max de 28/11: os 84 lances reais em balões (7 pessoas, sem nomes), ARREMATADO R$ 7.237,
 # comparação com a loja (mais de R$ 9 mil) e fechamento atemporal para o feed. Base: video_lances.py.
 import os, math, subprocess, glob, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -90,7 +90,7 @@ for i in range(int(19.0 * FPS)):
             cola(b, st, W / 2, 1400, pop((u - 1.4) / .35) * ease((u - 1.4) / .15) + 1e-3, -3)
     else:
         u = t - 16.3
-        cola(b, ouro('83 LANCES', F('Black', 120)), W / 2, 330, sh=False); d = ImageDraw.Draw(b)
+        cola(b, ouro('84 LANCES', F('Black', 120)), W / 2, 330, sh=False); d = ImageDraw.Draw(b)
         d.text((W / 2, 450), '7 pessoas disputando ao vivo', font=F('Black', 48), fill=BR, anchor='mm')
         cola(b, IP, W / 2, 800 + flut, .8, -7, sh=False)
         d = ImageDraw.Draw(b); d.rounded_rectangle((100, 1140, W - 100, 1420), 44, fill=BR)
@@ -107,6 +107,6 @@ fc += ''.join(f'[f{k}]' for k in range(nf)) + f'amix=inputs={nf}:normalize=0,asp
 fc += f'[0:a]atrim=0:{TT:.2f},asetpts=N/SR/TB,volume=0.55,afade=t=in:d=0.3,afade=t=out:st={TT - 0.8:.2f}:d=0.8[m];[m][sc]sidechaincompress=threshold=0.02:ratio=8:attack=10:release=350[md];'
 fc += '[voz][md][mt]' + ''.join(f'[p{j}]' for j in range(len(POPS))) + f'amix=inputs={3 + len(POPS)}:normalize=0,alimiter=limit=0.95[a]'
 subprocess.run(f'ffmpeg -nostdin -v error -y -ss 30 -i /home/user/leilonozap/public/sala/trilha-ultimo-minuto.mp3{ins} -filter_complex "{fc}" -map "[a]" -t {TT:.2f} -ar 48000 {T}/mix.wav', shell=True, check=True)
-subprocess.run(f'ffmpeg -nostdin -v error -y -framerate {FPS} -i {T}/o_%04d.jpg -i {T}/mix.wav -map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -crf 19 -c:a aac -b:a 160k -t {TT:.2f} -movflags +faststart {OUT}/VIDEO-iphone18-resultado-83-lances.mp4', shell=True, check=True)
+subprocess.run(f'ffmpeg -nostdin -v error -y -framerate {FPS} -i {T}/o_%04d.jpg -i {T}/mix.wav -map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -crf 19 -c:a aac -b:a 160k -t {TT:.2f} -movflags +faststart {OUT}/VIDEO-iphone18-resultado-84-lances.mp4', shell=True, check=True)
 subprocess.run(f'ffmpeg -nostdin -v error -y -i {T}/o_{int(14.9 * FPS):04d}.jpg {OUT}/CAPA-video-iphone18-resultado.jpg', shell=True, check=True)
 print('ok', TT)
