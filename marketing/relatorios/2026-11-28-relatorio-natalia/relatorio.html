@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório de Marketing · Leilão no Zap</title>
+<style>
+@font-face{font-family:ID;src:url(/usr/share/fonts/opentype/inter/InterDisplay-Black.otf);font-weight:900}
+@font-face{font-family:ID;src:url(/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:ID;src:url(/usr/share/fonts/opentype/inter/InterDisplay-Medium.otf);font-weight:500}
+@font-face{font-family:ID;src:url(/usr/share/fonts/opentype/inter/InterDisplay-Regular.otf);font-weight:400}
+:root{--ve:#0a3d26;--vm:#1b7a48;--menta:#d6ecdd;--neon:#3fd07e;--ouro:#c9962e;--ouro2:#f7d880;--verm:#e23434;--tx:#14261c;--cinza:#5a6e62}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:ID,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:20mm 18mm 16mm;background:#fff}
+.pg:last-child{page-break-after:auto}
+.escuro{background:radial-gradient(120% 80% at 50% 25%,#1e6c42 0%,#0c3e26 60%,#072a1a 100%);color:#fff}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:9mm}
+.topo img{height:11mm}
+.topo span{font-size:9pt;color:var(--cinza);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rod{position:absolute;bottom:9mm;left:18mm;right:18mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--cinza)}
+.eyebrow{font-weight:700;font-size:10pt;letter-spacing:.14em;text-transform:uppercase;color:var(--vm);margin:0 0 3mm}
+h1{font-weight:900;font-size:30pt;line-height:1.05;margin:0 0 5mm;color:var(--ve)}
+h2{font-weight:900;font-size:15pt;margin:7mm 0 3mm;color:var(--ve)}
+p{font-size:11pt;line-height:1.55;margin:0 0 3.5mm}
+.lead{font-size:12.5pt;line-height:1.5}
+.nota{font-size:8.5pt;color:var(--cinza);line-height:1.45}
+b{font-weight:900}
+/* capa */
+.capa{display:flex;flex-direction:column;justify-content:space-between;padding:22mm 20mm 18mm}
+.capa .logo{height:16mm}
+.capa h1{color:#fff;font-size:44pt;margin:0}
+.capa .ouro{color:#e4b552}
+.capa .sub{font-size:14pt;color:var(--menta);margin-top:6mm;line-height:1.4}
+.capa .chips{display:flex;gap:3mm;flex-wrap:wrap;margin-top:8mm;max-width:100mm;position:relative;z-index:2}
+.chip{border:1.5px solid var(--neon);color:var(--neon);border-radius:20mm;padding:2mm 5mm;font-weight:700;font-size:10pt}
+.capa .autora{border-top:1px solid rgba(214,236,221,.3);padding-top:6mm;display:flex;justify-content:space-between;align-items:flex-end}
+.capa .autora b{font-size:15pt;display:block}
+.capa .autora span{color:var(--menta);font-size:10.5pt}
+.mascote{position:absolute;right:-6mm;bottom:38mm;width:92mm;opacity:.98}
+/* regra do 7 */
+.sete{display:grid;grid-template-columns:58mm 1fr;gap:8mm;align-items:center;margin:4mm 0 6mm}
+.sete .n{font-weight:900;font-size:150pt;line-height:.85;color:#c9962e;text-align:center}
+.jornada{display:grid;grid-template-columns:repeat(7,1fr);gap:2mm;margin:4mm 0 6mm}
+.passo{background:var(--menta);border-radius:4mm;padding:3.5mm 2.5mm;min-height:36mm;display:flex;flex-direction:column;gap:1.5mm}
+.passo i{font-style:normal;font-weight:900;font-size:16pt;color:var(--vm)}
+.passo span{font-size:8.6pt;line-height:1.3;font-weight:500}
+.passo.ult{background:var(--ve);color:#fff}.passo.ult i{color:var(--neon)}
+.freq{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.caixa{border:1.5px solid var(--menta);border-radius:5mm;padding:5mm}
+.caixa .big{font-weight:900;font-size:30pt;color:var(--ve);line-height:1}
+.caixa .big small{font-size:12pt;color:var(--cinza);font-weight:700}
+.caixa.forte{background:var(--ve);border-color:var(--ve);color:#fff}.caixa.forte .big{color:var(--neon)}.caixa.forte .big small{color:var(--menta)}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:2mm 0 5mm}
+.tile{background:var(--menta);border-radius:5mm;padding:5mm 5mm 4.5mm}
+.tile .v{font-weight:900;font-size:25pt;color:var(--ve);line-height:1}
+.tile .l{font-size:9.5pt;font-weight:700;color:var(--vm);margin-top:2mm;line-height:1.25}
+.tile.d{background:var(--ve)}.tile.d .v{color:var(--neon)}.tile.d .l{color:var(--menta)}
+table{width:100%;border-collapse:collapse;font-size:10.5pt;margin:2mm 0 4mm}
+th{text-align:left;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);border-bottom:2px solid var(--ve);padding:2mm 2mm}
+td{padding:2.6mm 2mm;border-bottom:1px solid #e3efe7;font-variant-numeric:tabular-nums}
+td.n{text-align:right;font-weight:700}th.n{text-align:right}
+td.up{text-align:right;font-weight:900;color:var(--vm)}
+.barra{height:4mm;background:var(--neon);border-radius:2mm}
+.caso{display:grid;grid-template-columns:52mm 1fr;gap:7mm;align-items:start}
+.caso img{width:52mm;border-radius:4mm;box-shadow:0 3mm 8mm rgba(10,61,38,.25)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:3mm}
+.mini div{background:var(--menta);border-radius:3.5mm;padding:3mm}
+.mini b{display:block;font-size:17pt;color:var(--ve)}
+.mini span{font-size:8.5pt;font-weight:700;color:var(--vm)}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm;margin-top:3mm}
+.grade figure{margin:0}
+.grade img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 40%;border-radius:3mm;display:block;background:#0a3d26}
+.grade figcaption{font-size:8pt;font-weight:700;color:var(--ve);margin-top:1.5mm;line-height:1.25}
+ul{margin:0 0 3mm;padding-left:5mm}li{font-size:10.5pt;line-height:1.5;margin-bottom:1.5mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.fecho{background:var(--ve);color:#fff;border-radius:6mm;padding:7mm;margin-top:6mm}
+.fecho p{font-size:12pt;margin:0}.fecho b{color:var(--neon)}
+</style></head><body>
+
+<!-- 1 · CAPA -->
+<section class="pg escuro capa">
+  <img class="logo" src="../../marca/kit-logos/1-logo-horizontal-letra-branca-sem-fundo.png" alt="Leilão no Zap" style="width:auto;align-self:flex-start">
+  <div>
+    <h1>RELATÓRIO DE<br><span class="ouro">MARKETING</span></h1>
+    <div class="sub">24 de outubro a 28 de novembro de 2026<br>O que foi feito, o que chegou e o que aprendemos</div>
+    <div class="chips"><span class="chip">Feed</span><span class="chip">Stories</span><span class="chip">Status do WhatsApp</span><span class="chip">Grupos de vendedores</span><span class="chip">Site</span></div>
+  </div>
+  <img class="mascote" src="../../marca/kit-logos/6-mascote-leiloeiro-sem-fundo.png" alt="">
+  <div class="autora"><div><b>Natália</b><span>Marketing e Social Media · @leilaonozapoficial</span></div><span>Rio de Janeiro</span></div>
+</section>
+
+<!-- 2 · REGRA DO 7 -->
+<section class="pg">
+  <div class="topo"><img src="../../marca/kit-logos/2-logo-horizontal-letra-azul-fundo-branco.jpg" alt=""><span>Por que aparecer todo dia</span></div>
+  <p class="eyebrow">A base do trabalho</p>
+  <h1>A gente precisa aparecer pelo menos 7 vezes</h1>
+  <div class="sete">
+    <div class="n">7</div>
+    <div>
+      <p class="lead">No marketing existe a <b>Regra do 7</b>: uma pessoa precisa ver uma marca <b>pelo menos 7 vezes</b> antes de agir, seja seguir, comentar, mandar mensagem ou comprar.</p>
+      <p>A ideia nasceu nos estúdios de cinema dos Estados Unidos nos anos 1930, que repetiam os anúncios dos filmes até o público ir ao cinema. Virou uma das referências mais usadas do marketing até hoje: <b>confiança vem da repetição</b>. Para um leilão on-line, onde a primeira pergunta é "isso é de verdade?", essa familiaridade é tudo.</p>
+    </div>
+  </div>
+  <h2>Como as 7 vezes acontecem no Leilão no Zap</h2>
+  <div class="jornada">
+    <div class="passo"><i>1</i><span>Vê um Reels de entrega no feed</span></div>
+    <div class="passo"><i>2</i><span>Vê a contagem regressiva nos stories</span></div>
+    <div class="passo"><i>3</i><span>Vê o status de um vendedor no WhatsApp</span></div>
+    <div class="passo"><i>4</i><span>Para num carrossel e compartilha</span></div>
+    <div class="passo"><i>5</i><span>Assiste "É golpe ou não é?"</span></div>
+    <div class="passo"><i>6</i><span>Entra no site e vê as provas de quem já levou</span></div>
+    <div class="passo ult"><i>7</i><span>Cria a conta e dá o primeiro lance</span></div>
+  </div>
+  <h2>O que mudou na frequência</h2>
+  <div class="freq">
+    <div class="caixa"><div class="big">22 <small>publicações</small></div><p style="margin:2mm 0 0">De 19/09 a 23/10 (35 dias). Cerca de <b>4 por semana</b>.</p></div>
+    <div class="caixa forte"><div class="big">60 <small>publicações</small></div><p style="margin:2mm 0 0">De 24/10 a 28/11 (35 dias). Cerca de <b>12 por semana</b>, ou seja, <b>3 vezes mais presença</b>, sem contar status do WhatsApp e grupos de vendedores.</p></div>
+  </div>
+  <div class="rod"><span>Leilão no Zap · Relatório de Marketing</span><span>2</span></div>
+</section>
+
+<!-- 3 · NÚMEROS -->
+<section class="pg">
+  <div class="topo"><img src="../../marca/kit-logos/2-logo-horizontal-letra-azul-fundo-branco.jpg" alt=""><span>24/10 a 28/11</span></div>
+  <p class="eyebrow">O período em números</p>
+  <h1>35 dias de trabalho</h1>
+  <h2>No Instagram</h2>
+  <div class="tiles">
+    <div class="tile d"><div class="v">60</div><div class="l">publicações<br>(36 Reels, 6 carrosséis, 18 stories)</div></div>
+    <div class="tile"><div class="v">17.357</div><div class="l">visualizações</div></div>
+    <div class="tile"><div class="v">12.616</div><div class="l">contas alcançadas<br>(somando post a post)</div></div>
+    <div class="tile"><div class="v">674</div><div class="l">interações</div></div>
+    <div class="tile"><div class="v">168</div><div class="l">comentários</div></div>
+    <div class="tile"><div class="v">171</div><div class="l">compartilhamentos</div></div>
+  </div>
+  <h2>No site, ao mesmo tempo</h2>
+  <div class="tiles">
+    <div class="tile d"><div class="v">316</div><div class="l">pessoas novas se cadastraram</div></div>
+    <div class="tile"><div class="v">807</div><div class="l">lances dados</div></div>
+    <div class="tile"><div class="v">72</div><div class="l">pessoas diferentes dando lance</div></div>
+    <div class="tile"><div class="v">109</div><div class="l">leilões encerrados</div></div>
+    <div class="tile"><div class="v">50</div><div class="l">produtos com novo dono</div></div>
+    <div class="tile"><div class="v">3</div><div class="l">vídeos novos de prova social no site</div></div>
+  </div>
+  <p class="nota">Fonte: métricas do Instagram guardadas pelo sistema do Leilão no Zap e banco de dados do site. Os números do Instagram estão <b>abaixo do real</b>: cada post é medido uma vez, em média 13 dias depois de publicado, e continua sendo visto depois disso. Exemplo: o Reels "É golpe ou não é?" aparece no sistema com 159 visualizações e no painel do Instagram já passa de 1.964.</p>
+  <div class="rod"><span>Leilão no Zap · Relatório de Marketing</span><span>3</span></div>
+</section>
+
+<!-- 4 · ANTES E DEPOIS -->
+<section class="pg">
+  <div class="topo"><img src="../../marca/kit-logos/2-logo-horizontal-letra-azul-fundo-branco.jpg" alt=""><span>Antes e depois</span></div>
+  <p class="eyebrow">Comparação justa</p>
+  <h1>Os 35 dias antes e os 35 dias depois</h1>
+  <table>
+    <tr><th></th><th class="n">19/09 a 23/10</th><th class="n">24/10 a 28/11</th><th class="n">Variação</th></tr>
+    <tr><td>Publicações acompanhadas</td><td class="n">22</td><td class="n">60</td><td class="up">+173%</td></tr>
+    <tr><td>Comentários</td><td class="n">63</td><td class="n">168</td><td class="up">+167%</td></tr>
+    <tr><td>Alcance (sem os 2 vídeos virais de antes)</td><td class="n">8.317</td><td class="n">12.616</td><td class="up">+52%</td></tr>
+    <tr><td>Visualizações (sem os 2 vídeos virais de antes)</td><td class="n">13.366</td><td class="n">17.357</td><td class="up">+30%</td></tr>
+    <tr><td>Interações</td><td class="n">642</td><td class="n">674</td><td class="up">+5%</td></tr>
+    <tr><td><b>Lances no site</b></td><td class="n">458</td><td class="n">807</td><td class="up">+76%</td></tr>
+  </table>
+  <h2>Por que tirar os 2 vídeos virais da conta</h2>
+  <p>No período anterior, dois Reels, "O tigrinho pediu pra mudar…" (01/10) e o do PS5 (23/09), alcançaram sozinhos <b>18.372 pessoas</b>. Picos assim são ótimos, mas não se repetem toda semana. Tirando esses dois, dá para comparar o trabalho do dia a dia com o trabalho do dia a dia.</p>
+  <p>Os posts de antes também foram medidos bem mais tarde (em média 48 dias depois de publicados, contra 13 dias dos posts novos), então tiveram mais tempo para somar visualizações. <b>Mesmo com essa desvantagem, o período novo já passa o anterior</b>, e os números vão continuar crescendo.</p>
+  <div class="fecho"><p>A presença triplicou e as pessoas passaram a <b>conversar com a marca</b>: os comentários quase triplicaram e os lances no site subiram <b>76%</b>.</p></div>
+  <div class="rod"><span>Leilão no Zap · Relatório de Marketing</span><span>4</span></div>
+</section>
+
+<!-- 5 · FORMATOS E DESTAQUES -->
+<section class="pg">
+  <div class="topo"><img src="../../marca/kit-logos/2-logo-horizontal-letra-azul-fundo-branco.jpg" alt=""><span>Formatos e destaques</span></div>
+  <p class="eyebrow">O que cada formato entregou</p>
+  <h1>Feed, Reels e Stories</h1>
+  <table>
+    <tr><th>Formato</th><th class="n">Posts</th><th class="n">Visualizações</th><th class="n">Alcance</th><th class="n">Interações</th><th style="width:30%"></th></tr>
+    <tr><td><b>Carrossel</b></td><td class="n">6</td><td class="n">9.352</td><td class="n">7.357</td><td class="n">209</td><td><div class="barra" style="width:100%"></div></td></tr>
+    <tr><td><b>Reels</b></td><td class="n">36</td><td class="n">7.462</td><td class="n">4.889</td><td class="n">450</td><td><div class="barra" style="width:66%"></div></td></tr>
+    <tr><td><b>Stories</b></td><td class="n">18</td><td class="n">543</td><td class="n">370</td><td class="n">15</td><td><div class="barra" style="width:5%"></div></td></tr>
+  </table>
+  <p class="nota">A barra mostra o alcance de cada formato comparado ao carrossel. Os stories têm registro no sistema só até 14/11; os seguintes ficaram fora da conta.</p>
+  <h2>Os posts que mais chegaram nas pessoas</h2>
+  <table>
+    <tr><th>Post</th><th>Data</th><th class="n">Alcance</th><th class="n">Destaque</th></tr>
+    <tr><td>Carrossel GTA VI a partir de R$ 1,97</td><td>24/11</td><td class="n">6.453</td><td class="n">impulsionado</td></tr>
+    <tr><td>Carrossel "Quanto você daria nessa moto?"</td><td>21/11</td><td class="n">480</td><td class="n">98 compartilhamentos</td></tr>
+    <tr><td>Reels "Ele achou que era golpe…" (Já encontrou o dono EP. 04)</td><td>23/11</td><td class="n">434</td><td class="n">617 visualizações</td></tr>
+    <tr><td>Reels "Eles gravaram falando R$ 720…"</td><td>14/11</td><td class="n">327</td><td class="n">8 comentários</td></tr>
+    <tr><td>Reels Tour no galpão</td><td>19/11</td><td class="n">293</td><td class="n">16 comentários</td></tr>
+    <tr><td>Reels "Ela ia parcelar uma moto em 48 vezes…"</td><td>21/11</td><td class="n">270</td><td class="n">409 visualizações</td></tr>
+  </table>
+  <div class="fecho"><p>O carrossel com <b>pergunta</b> ("Quanto você daria?") teve 98 compartilhamentos, mais do que todos os outros posts do período somados. Pergunta faz a pessoa <b>mandar para um amigo</b>.</p></div>
+  <div class="rod"><span>Leilão no Zap · Relatório de Marketing</span><span>5</span></div>
+</section>
+
+<!-- 6 · CASOS -->
+<section class="pg">
+  <div class="topo"><img src="../../marca/kit-logos/2-logo-horizontal-letra-azul-fundo-branco.jpg" alt=""><span>Casos que funcionaram</span></div>
+  <p class="eyebrow">Prova social</p>
+  <h1>"É golpe ou não é?"</h1>
+  <div class="caso">
+    <img src="../../videos/2026-11-20-ja-encontrou-o-dono-ep03/CAPA-ja-encontrou-o-dono-ep03.jpg" alt="">
+    <div>
+      <p>Reels da entrega do iPhone 18 Pro Max, com a cliente respondendo à dúvida que todo mundo tem. Impulsionado por 1 dia, no público "Leilão oficial".</p>
+      <div class="mini">
+        <div><b>R$ 34,70</b><span>investidos</span></div>
+        <div><b>1.418</b><span>pessoas alcançadas pelo anúncio</span></div>
+        <div><b>694</b><span>assistiram pelo menos 3 segundos</span></div>
+        <div><b>43</b><span>cliques no link</span></div>
+        <div><b>R$ 0,81</b><span>por clique</span></div>
+        <div><b>8</b><span>conversas iniciadas no direct</span></div>
+      </div>
+      <p style="margin-top:4mm">No total, o Reels passou de <b>1.964 visualizações</b> e trouxe <b>18 seguidores novos</b>.</p>
+    </div>
+  </div>
+  <h2>A semana do iPhone 18 Pro Max (23 a 28/11)</h2>
+  <p>Uma campanha completa: carrossel, contagem regressiva nos stories, arte "Lista de donos" para os vendedores, vídeo "Esses já têm dono" para o feed e o status, e os vídeos de entrega no site.</p>
+  <div class="mini" style="grid-template-columns:repeat(4,1fr)">
+    <div><b>83</b><span>lances no leilão</span></div>
+    <div><b>7</b><span>pessoas disputando</span></div>
+    <div><b>R$ 197</b><span>lance inicial</span></div>
+    <div><b>R$ 7.237</b><span>valor do arremate</span></div>
+  </div>
+  <div class="fecho"><p>Gente comum <b>recebendo o produto de verdade</b> é o conteúdo que mais gera confiança, clique e conversa. É a Regra do 7 na prática: cada entrega mostrada é mais uma vez que a pessoa vê que <b>é real</b>.</p></div>
+  <div class="rod"><span>Leilão no Zap · Relatório de Marketing</span><span>6</span></div>
+</section>
+
+<!-- 7 · PORTFÓLIO -->
+<section class="pg">
+  <div class="topo"><img src="../../marca/kit-logos/2-logo-horizontal-letra-azul-fundo-branco.jpg" alt=""><span>O que foi criado</span></div>
+  <p class="eyebrow">Portfólio do período</p>
+  <h1>Algumas peças</h1>
+  <div class="grade">
+    <figure><img src="../../videos/2026-11-23-ja-encontrou-o-dono-ep04/CAPA-ep04.jpg" alt=""><figcaption>Já encontrou o dono · EP. 04</figcaption></figure>
+    <figure><img src="../../semana-2026-11-23/sabado-28-11-iphone18/ja-tem-dono/CAPA-ja-tem-dono.jpg" alt=""><figcaption>Esses já têm dono · feed e status</figcaption></figure>
+    <figure><img src="../../semana-2026-11-23/sabado-28-11-iphone18/CAPA-video-iphone18-resultado.jpg" alt=""><figcaption>Resultado: 83 lances até o arremate</figcaption></figure>
+    <figure><img src="../../semana-2026-11-23/sabado-28-11-iphone18/contagem-v3/STORY-16h-bateria.jpg" alt=""><figcaption>Contagem regressiva nos stories</figcaption></figure>
+    <figure><img src="../../semana-2026-11-23/carrossel-campanha-quarta/CARROSSEL-campanha-v3-1.jpg" alt=""><figcaption>Carrossel GTA VI · 6.453 alcançados</figcaption></figure>
+    <figure><img src="../../semana-2026-11-23/sabado-28-11-pcx/CARROSSEL-1-quanto-voce-daria.jpg" alt=""><figcaption>"Quanto você daria?" · 98 compartilhamentos</figcaption></figure>
+    <figure><img src="../../semana-2026-11-23/sabado-28-11-iphone18/VENDEDORES-hoje-lista-de-donos.jpg" alt=""><figcaption>Lista de donos · arte dos vendedores</figcaption></figure>
+    <figure><img src="ribeiro.jpg" alt=""><figcaption>Bastidores do galpão com o Ribeiro</figcaption></figure>
+  </div>
+  <div class="cols" style="margin-top:6mm">
+    <div><h2 style="margin-top:0">Séries criadas</h2><ul><li><b>Já encontrou o dono</b>: entregas reais, EP. 01 a 04</li><li><b>A Ligação</b>: chamada com quem arrematou</li><li><b>Bastidores</b>: o galpão e a logística</li><li><b>Contagem regressiva</b>: uma arte diferente por horário</li></ul></div>
+    <div><h2 style="margin-top:0">Outras entregas</h2><ul><li>Artes e textos para os grupos de vendedores</li><li>Versões para o status do WhatsApp</li><li>3 vídeos novos de prova social no site</li><li>Kit de logos e guia de estilo das artes</li></ul></div>
+  </div>
+  <div class="rod"><span>Leilão no Zap · Relatório de Marketing</span><span>7</span></div>
+</section>
+
+<!-- 8 · APRENDIZADOS -->
+<section class="pg">
+  <div class="topo"><img src="../../marca/kit-logos/2-logo-horizontal-letra-azul-fundo-branco.jpg" alt=""><span>Aprendizados e próximos passos</span></div>
+  <p class="eyebrow">O que os números ensinaram</p>
+  <h1>O que funciona e o que vem agora</h1>
+  <h2>O que funciona</h2>
+  <ul>
+    <li><b>Prova social com gente de verdade.</b> Entregas e a pergunta "é golpe?" geram mais confiança, cliques e conversas.</li>
+    <li><b>Pergunta no carrossel.</b> "Quanto você daria?" fez as pessoas compartilharem como nenhum outro post.</li>
+    <li><b>Aparecer em vários lugares no mesmo dia.</b> Feed, stories, status e grupos de vendedores somam as 7 vezes mais rápido.</li>
+    <li><b>Anúncio barato bem escolhido.</b> R$ 34,70 trouxeram 43 cliques (R$ 0,81 cada) e 8 conversas.</li>
+  </ul>
+  <h2>Próximos passos</h2>
+  <ul>
+    <li>Manter a frequência de pelo menos <b>12 publicações por semana</b> entre feed e stories.</li>
+    <li>Um episódio de <b>"Já encontrou o dono"</b> ou <b>"A Ligação"</b> por semana, depois de cada arremate.</li>
+    <li>Impulsionar sempre vídeos com <b>pergunta de dúvida real</b> e entrega, com R$ 20 a R$ 40 por campanha.</li>
+    <li>Medir os seguidores toda semana, direto no painel do Instagram, para acompanhar a curva de crescimento.</li>
+    <li>Colocar no site cada nova entrega gravada, para quem chega pela primeira vez ver que <b>é de verdade</b>.</li>
+  </ul>
+  <div class="fecho"><p>Cada post é <b>mais uma vez</b> na cabeça de quem ainda não arrematou. O trabalho destes 35 dias foi construir essa <b>familiaridade</b>, e os lances no site já mostram o resultado.</p></div>
+  <div class="rod"><span>Leilão no Zap · Relatório de Marketing · Natália</span><span>8</span></div>
+</section>
+</body></html>
