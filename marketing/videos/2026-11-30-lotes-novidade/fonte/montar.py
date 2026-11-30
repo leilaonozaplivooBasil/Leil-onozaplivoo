@@ -7,7 +7,12 @@ MK = '/home/user/Leil-onozaplivoo/marketing'; OUT = os.path.dirname(os.path.dirn
 AN = lambda t: ImageFont.truetype(f'{MK}/marca/fontes/anton-latin-400-normal.woff', t)
 F = lambda p, t: ImageFont.truetype(f'/usr/share/fonts/opentype/inter/InterDisplay-{p}.otf', t)
 W, H, FPS = 1080, 1920, 30; VE, VM, MENTA, BR, NEON, OURO, VERM = (10, 61, 38), (27, 122, 72), (214, 236, 221), (255, 255, 255), (63, 208, 126), (245, 196, 81), (226, 52, 52)
-NAR = f'{T}/narracao.mp3'; DUR_NAR = 42.68; LEAD = 0.4; TOT = LEAD + DUR_NAR + 2.2
+NAR = f'{T}/narracao.mp3'; DUR_NAR = 42.68
+# ABERTURA (pedido da Natália 30/11): escassez + urgência, voz do leiloeiro acelerada 1,12x
+VEL = 1.12; INTRO = 20.85 / VEL; I0 = 0.4; LEAD = I0 + INTRO + 0.3; TOT = LEAD + DUR_NAR + 2.2
+subprocess.run(f'ffmpeg -v error -y -i {T}/abertura.mp3 -af atempo={VEL} -ar 44100 -ac 2 {T}/ab.wav && ffmpeg -v error -y -i {NAR} -ar 44100 -ac 2 {T}/nar.wav && ffmpeg -v error -y -i {T}/ab.wav -f lavfi -t 0.3 -i anullsrc=r=44100:cl=stereo -i {T}/nar.wav -filter_complex "[0:a][1:a][2:a]concat=n=3:v=0:a=1[a]" -map "[a]" {T}/voz_total.wav', shell=True, check=True)
+LEG_I = [(0.0, 1.88, '*Atenção, atenção!*'), (2.02, 5.76, 'Só os *100 primeiros* que entrarem'), (5.96, 8.44, 'vão ter *acesso pra sempre!*'),
+         (8.54, 12.16, 'Aberto *por pouco tempo* pra todo mundo'), (12.2, 15.04, 'e já tem *um monte de lote fechando*'), (15.1, 19.6, '*+400 lotes* fechando *amanhã de manhã!*'), (19.76, 20.85, '*CORRE!*')]
 def q(i): return Image.open(f'{FR}/f{int(i):04d}.jpg').convert('RGB')
 SALDO = Image.open(f'{SP}/../images/8.webp' if os.path.exists(f'{SP}/../images/8.webp') else '/tmp/claude-0/-home-user/0ed67ded-c847-5a23-a4f2-d97436f79693/images/8.webp').convert('RGB')
 SLOTE = SALDO.crop((1008, 508, 1876, 1036)); SLEI = SALDO.crop((124, 508, 992, 720))   # cartões de saldo (R$ 0,00, sem nome de cliente)
@@ -62,7 +67,39 @@ def destaque(b, box, u):
     if u <= 0: return
     d = ImageDraw.Draw(b); x0, y0, x1, y1 = box; e = ease(u / .3)
     d.rounded_rectangle((x0 - 8 * e, y0 - 8 * e, x1 + 8 * e, y1 + 8 * e), 22, outline=NEON + (int(255 * e),), width=8)
+LOTES_BG = [q(i) for i in (150, 175, 186, 200)]
+def abertura(t):
+    b = BG.copy(); ti = (t - I0) * VEL   # tempo no áudio original da abertura
+    d = ImageDraw.Draw(b)
+    if ti < 1.95:
+        e = ease(ti / .3); f = AN(int(150 + 20 * e)); d.text((W / 2 + 5, 600 + 8), 'ATENÇÃO,', font=f, fill=(0, 0, 0), anchor='mm'); d.text((W / 2, 600), 'ATENÇÃO,', font=f, fill=VERM, anchor='mm')
+        d.text((W / 2 + 5, 790 + 8), 'ATENÇÃO!', font=f, fill=(0, 0, 0), anchor='mm'); d.text((W / 2, 790), 'ATENÇÃO!', font=f, fill=BR, anchor='mm')
+        big = LEIL.resize((LEIL.width * 2, LEIL.height * 2)); b.alpha_composite(big, (W // 2 - big.width // 2, 980))
+    elif ti < 8.5:
+        u = ti - 1.95; d.text((W / 2, 330), 'SÓ OS', font=AN(110), fill=BR, anchor='mm')
+        n = min(100, int(100 * ease(u / 1.2))) if u < 1.2 else 100
+        d.text((W / 2 + 8, 640 + 10), str(n), font=AN(420), fill=(60, 36, 8), anchor='mm'); d.text((W / 2, 640), str(n), font=AN(420), fill=OURO, anchor='mm')
+        d.text((W / 2, 920), 'PRIMEIROS', font=AN(130), fill=BR, anchor='mm')
+        if ti > 5.9:
+            e = ease((ti - 5.9) / .3); d.rounded_rectangle((120, 1060 + 30 * (1 - e), W - 120, 1220 + 30 * (1 - e)), 80, fill=NEON); d.text((W / 2, 1140 + 30 * (1 - e)), 'ACESSO PRA SEMPRE', font=AN(92), fill=VE, anchor='mm')
+    elif ti < 12.2:
+        u = ti - 8.5; e = ease(u / .3)
+        d.rounded_rectangle((90, 560, W - 90, 1060), 60, fill=VERM)
+        d.text((W / 2, 700), 'ABERTO', font=AN(170), fill=BR, anchor='mm'); d.text((W / 2, 900), 'POR POUCO TEMPO', font=AN(110), fill=BR, anchor='mm')
+        d.text((W / 2, 1180), 'pra todo mundo', font=F('Black', 70), fill=MENTA, anchor='mm')
+    else:
+        u = ti - 12.2; fot = LOTES_BG[int(u / 2.2) % len(LOTES_BG)]
+        cola(b, celular(fot, 0, 0, 640), W / 2, 1120)
+        d = ImageDraw.Draw(b); d.text((W / 2 + 6, 330 + 8), '+400 LOTES', font=AN(170), fill=(60, 36, 8), anchor='mm'); d.text((W / 2, 330), '+400 LOTES', font=AN(170), fill=OURO, anchor='mm')
+        d.rounded_rectangle((110, 450, W - 110, 590), 70, fill=VERM); d.text((W / 2, 520), 'FECHAM AMANHÃ ÀS 9H', font=AN(84), fill=BR, anchor='mm')
+    for a, z, tx in LEG_I:
+        if a <= ti < z:
+            d = ImageDraw.Draw(b); f = F('Black', 50); w = d.textlength(tx.replace('*', ''), font=f) + 70
+            d.rounded_rectangle((W / 2 - w / 2, 1745, W / 2 + w / 2, 1845), 30, fill=VE + (235,), outline=NEON, width=4); rich(d, W / 2, 1795, tx, f)
+    if 1.95 <= ti: lx = 150 + 8 * np.sin(t * 3); b.alpha_composite(LEIL, (int(lx - LEIL.width / 2) - 40, H - LEIL.height - 150))
+    return b
 def quadro(t):
+    if t < LEAD - 0.3: return abertura(t)
     b = BG.copy(); ta = t - LEAD
     seg = next((s for s in SEG if s[0] <= ta < s[1]), SEG[0] if ta < 0 else SEG[-1]); a, z, tit, tipo, par = seg; u = max(0, ta - a); dur = z - a; k = u / dur
     if tipo == 'tela':
@@ -98,8 +135,8 @@ enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_f
 for i in range(n): enc.stdin.write(quadro(i / FPS).convert('RGB').tobytes())
 enc.stdin.close(); enc.wait()
 TR = '/home/user/leilonozap/public/sala/trilha-ultimo-minuto.mp3'
-fc = (f'[1:a]adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},volume=1.5,asplit=2[voz][sc];[2:a]volume=0.4,afade=t=in:d=0.5,afade=t=out:st={TOT - 1.5:.2f}:d=1.5[m];'
+fc = (f'[1:a]adelay={int(I0 * 1000)}|{int(I0 * 1000)},volume=1.5,asplit=2[voz][sc];[2:a]volume=0.4,afade=t=in:d=0.5,afade=t=out:st={TOT - 1.5:.2f}:d=1.5[m];'
       f'[m][sc]sidechaincompress=threshold=0.02:ratio=10:attack=12:release=400[md];[voz][md]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]')
-subprocess.run(f'ffmpeg -v error -y -i {T}/v.mp4 -i {NAR} -stream_loop -1 -i {TR} -filter_complex "{fc}" -map 0:v -map "[a]" -t {TOT:.2f} -c:v copy -c:a aac -b:a 192k -movflags +faststart "{OUT}/NOVIDADE-LOTES-painel-do-arrematante.mp4"', shell=True, check=True)
-quadro(LEAD + 4).convert('RGB').save(f'{OUT}/CAPA-novidade-lotes.jpg', quality=93)
+subprocess.run(f'ffmpeg -v error -y -i {T}/v.mp4 -i {T}/voz_total.wav -stream_loop -1 -i {TR} -filter_complex "{fc}" -map 0:v -map "[a]" -t {TOT:.2f} -c:v copy -c:a aac -b:a 192k -movflags +faststart "{OUT}/NOVIDADE-LOTES-painel-do-arrematante-v2-100-primeiros.mp4"', shell=True, check=True)
+quadro(I0 + 4.5).convert('RGB').save(f'{OUT}/CAPA-novidade-lotes-v2.jpg', quality=93)
 print('ok', round(TOT, 1))
