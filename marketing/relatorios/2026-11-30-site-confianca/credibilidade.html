@@ -1,0 +1,164 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Credibilidade do site · Leilão no Zap</title><style>
+@font-face{font-family:ID;src:url(/usr/share/fonts/opentype/inter/InterDisplay-Black.otf);font-weight:900}
+@font-face{font-family:ID;src:url(/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:ID;src:url(/usr/share/fonts/opentype/inter/InterDisplay-Medium.otf);font-weight:500}
+@font-face{font-family:ID;src:url(/usr/share/fonts/opentype/inter/InterDisplay-Regular.otf);font-weight:400}
+:root{--ve:#0a3d26;--vm:#1b7a48;--menta:#d6ecdd;--neon:#3fd07e;--ouro:#c9962e;--ouro2:#f7d880;--verm:#e23434;--tx:#14261c;--cinza:#5a6e62}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:ID,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:20mm 18mm 16mm;background:#fff}
+.pg:last-child{page-break-after:auto}
+.escuro{background:radial-gradient(120% 80% at 50% 25%,#1e6c42 0%,#0c3e26 60%,#072a1a 100%);color:#fff}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:9mm}
+.topo img{height:11mm}
+.topo span{font-size:9pt;color:var(--cinza);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rod{position:absolute;bottom:9mm;left:18mm;right:18mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--cinza)}
+.eyebrow{font-weight:700;font-size:10pt;letter-spacing:.14em;text-transform:uppercase;color:var(--vm);margin:0 0 3mm}
+h1{font-weight:900;font-size:30pt;line-height:1.05;margin:0 0 5mm;color:var(--ve)}
+h2{font-weight:900;font-size:15pt;margin:7mm 0 3mm;color:var(--ve)}
+p{font-size:11pt;line-height:1.55;margin:0 0 3.5mm}
+.lead{font-size:12.5pt;line-height:1.5}
+.nota{font-size:8.5pt;color:var(--cinza);line-height:1.45}
+b{font-weight:900}
+/* capa */
+.capa{display:flex;flex-direction:column;justify-content:space-between;padding:22mm 20mm 18mm}
+.capa .logo{height:16mm}
+.capa h1{color:#fff;font-size:44pt;margin:0}
+.capa .ouro{color:#e4b552}
+.capa .sub{font-size:14pt;color:var(--menta);margin-top:6mm;line-height:1.4}
+.capa .chips{display:flex;gap:3mm;flex-wrap:wrap;margin-top:8mm;max-width:100mm;position:relative;z-index:2}
+.chip{border:1.5px solid var(--neon);color:var(--neon);border-radius:20mm;padding:2mm 5mm;font-weight:700;font-size:10pt}
+.capa .autora{border-top:1px solid rgba(214,236,221,.3);padding-top:6mm;display:flex;justify-content:space-between;align-items:flex-end}
+.capa .autora b{font-size:15pt;display:block}
+.capa .autora span{color:var(--menta);font-size:10.5pt}
+.mascote{position:absolute;right:-6mm;bottom:38mm;width:92mm;opacity:.98}
+/* regra do 7 */
+.sete{display:grid;grid-template-columns:58mm 1fr;gap:8mm;align-items:center;margin:4mm 0 6mm}
+.sete .n{font-weight:900;font-size:150pt;line-height:.85;color:#c9962e;text-align:center}
+.jornada{display:grid;grid-template-columns:repeat(7,1fr);gap:2mm;margin:4mm 0 6mm}
+.passo{background:var(--menta);border-radius:4mm;padding:3.5mm 2.5mm;min-height:36mm;display:flex;flex-direction:column;gap:1.5mm}
+.passo i{font-style:normal;font-weight:900;font-size:16pt;color:var(--vm)}
+.passo span{font-size:8.6pt;line-height:1.3;font-weight:500}
+.passo.ult{background:var(--ve);color:#fff}.passo.ult i{color:var(--neon)}
+.freq{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.caixa{border:1.5px solid var(--menta);border-radius:5mm;padding:5mm}
+.caixa .big{font-weight:900;font-size:30pt;color:var(--ve);line-height:1}
+.caixa .big small{font-size:12pt;color:var(--cinza);font-weight:700}
+.caixa.forte{background:var(--ve);border-color:var(--ve);color:#fff}.caixa.forte .big{color:var(--neon)}.caixa.forte .big small{color:var(--menta)}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:2mm 0 5mm}
+.tile{background:var(--menta);border-radius:5mm;padding:5mm 5mm 4.5mm}
+.tile .v{font-weight:900;font-size:25pt;color:var(--ve);line-height:1}
+.tile .l{font-size:9.5pt;font-weight:700;color:var(--vm);margin-top:2mm;line-height:1.25}
+.tile.d{background:var(--ve)}.tile.d .v{color:var(--neon)}.tile.d .l{color:var(--menta)}
+table{width:100%;border-collapse:collapse;font-size:10.5pt;margin:2mm 0 4mm}
+th{text-align:left;font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);border-bottom:2px solid var(--ve);padding:2mm 2mm}
+td{padding:2.6mm 2mm;border-bottom:1px solid #e3efe7;font-variant-numeric:tabular-nums}
+td.n{text-align:right;font-weight:700}th.n{text-align:right}
+td.up{text-align:right;font-weight:900;color:var(--vm)}
+.barra{height:4mm;background:var(--neon);border-radius:2mm}
+.caso{display:grid;grid-template-columns:52mm 1fr;gap:7mm;align-items:start}
+.caso img{width:52mm;border-radius:4mm;box-shadow:0 3mm 8mm rgba(10,61,38,.25)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:3mm}
+.mini div{background:var(--menta);border-radius:3.5mm;padding:3mm}
+.mini b{display:block;font-size:17pt;color:var(--ve)}
+.mini span{font-size:8.5pt;font-weight:700;color:var(--vm)}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm;margin-top:3mm}
+.grade figure{margin:0}
+.grade img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 40%;border-radius:3mm;display:block;background:#0a3d26}
+.grade figcaption{font-size:8pt;font-weight:700;color:var(--ve);margin-top:1.5mm;line-height:1.25}
+ul{margin:0 0 3mm;padding-left:5mm}li{font-size:10.5pt;line-height:1.5;margin-bottom:1.5mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.fecho{background:var(--ve);color:#fff;border-radius:6mm;padding:7mm;margin-top:6mm}
+.fecho p{font-size:12pt;margin:0}.fecho b{color:var(--neon)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:4mm}
+.shots figure{margin:0}.shots img{width:100%;border-radius:4mm;box-shadow:0 2mm 6mm rgba(10,61,38,.2);display:block}
+.shots figcaption{font-size:8.5pt;font-weight:700;color:var(--ve);margin-top:2mm;line-height:1.3}
+.ok{display:grid;grid-template-columns:8mm 1fr;gap:2mm 3mm;align-items:start;margin:0 0 3mm}.ok span{font-weight:900;color:var(--vm);font-size:13pt;line-height:1.2}
+.antes td:first-child{width:38%}.x{color:var(--verm);font-weight:900}.v{color:var(--vm);font-weight:900}
+</style></head><body>
+<section class="pg escuro capa">
+  <img class="logo" src="../../marca/kit-logos/1-logo-horizontal-letra-branca-sem-fundo.png" alt="Leilão no Zap" style="width:auto;align-self:flex-start">
+  <div>
+    <h1>O QUE PASSA<br><span class="ouro">CREDIBILIDADE</span><br>NO SITE</h1>
+    <div class="sub">Varredura no leilaonozap.net para tirar a "cara de golpe"<br>O que foi mudado e o que já está no ar</div>
+    <div class="chips"><span class="chip">CNPJ</span><span class="chip">Quem somos</span><span class="chip">Endereço e galpão</span><span class="chip">Prazo de entrega</span><span class="chip">Google</span><span class="chip">Prova social</span></div>
+  </div>
+  <div class="autora"><div><b>Natália</b><span>Marketing e Social Media</span></div><span>Rio de Janeiro · 30/11/2026</span></div>
+</section>
+
+<section class="pg">
+  <div class="topo"><img src="../../marca/kit-logos/2-logo-horizontal-letra-azul-fundo-branco.jpg" alt=""><span>O ponto de partida</span></div>
+  <p class="eyebrow">Por que fazer a varredura</p>
+  <h1>Quem desconfia, procura</h1>
+  <p class="lead">Antes de dar o primeiro lance, a pessoa que não conhece a empresa faz sempre as mesmas perguntas: <b>quem é essa empresa? Onde ela fica? Quais são as regras? Com quem eu falo se der errado? Alguém já recebeu?</b> Se o site não responde, ela vai embora achando que é golpe.</p>
+  <h2>Como o site estava e como ficou (10/11/2026)</h2>
+  <table class="antes">
+    <tr><th>O que a pessoa procura</th><th>Antes</th><th>Depois</th></tr>
+    <tr><td>Nome da empresa e CNPJ</td><td><span class="x">✕</span> o rodapé só dizia "© Leilão NoZap"; o CNPJ ficava numa página que não estava no ar</td><td><span class="v">✓</span> razão social e CNPJ no rodapé de <b>todas</b> as páginas</td></tr>
+    <tr><td>Onde a empresa fica</td><td><span class="x">✕</span> o galpão não aparecia</td><td><span class="v">✓</span> sede e galpão no rodapé e na página "Quem somos"</td></tr>
+    <tr><td>Quem está por trás</td><td><span class="x">✕</span> não existia página "Quem somos"</td><td><span class="v">✓</span> página nova <b>/quem-somos</b></td></tr>
+    <tr><td>Prazo de entrega</td><td><span class="x">✕</span> não aparecia</td><td><span class="v">✓</span> "Entregamos até 7 dias" em Quem somos e Como funciona</td></tr>
+    <tr><td>Como falar com a empresa</td><td><span class="x">✕</span> não aparecia junto dos dados da empresa</td><td><span class="v">✓</span> WhatsApp e e-mail oficiais à vista</td></tr>
+    <tr><td>Alguém já recebeu?</td><td><span class="x">✕</span> a entrada do site não mostrava ninguém</td><td><span class="v">✓</span> faixa "Quem já levou, e por quanto"</td></tr>
+    <tr><td>Achar a empresa no Google</td><td><span class="x">✕</span> o Google lia todas as páginas como se fossem a mesma</td><td><span class="v">✓</span> cada página com nome e descrição próprios</td></tr>
+  </table>
+  <div class="rod"><span>Leilão no Zap · Credibilidade do site · 30/11/2026</span><span>2</span></div>
+</section>
+
+<section class="pg">
+  <div class="topo"><img src="../../marca/kit-logos/2-logo-horizontal-letra-azul-fundo-branco.jpg" alt=""><span>10/11/2026 · Kit de seriedade</span></div>
+  <p class="eyebrow">10/11/2026 · no ar desde o mesmo dia</p>
+  <h1>Kit de seriedade</h1>
+  <div class="ok"><span>✓</span><p><b>Rodapé de todas as páginas:</b> COMPRAS FULL COMÉRCIO LTDA, <b>CNPJ 51.544.091/0001-67</b>, sede (Av. das Américas, 19.005, Torre 1, Sala 1106, Recreio dos Bandeirantes) e galpão (Rua Coronel João Olintho, 324, Recreio dos Bandeirantes).</p></div>
+  <div class="ok"><span>✓</span><p><b>Página "Quem somos":</b> "Somos uma empresa registrada, com CNPJ e endereço. Confira os nossos dados antes de comprar." Mostra os dados da empresa, explica como vendemos (venda direta, com nota fiscal e garantia legal) e traz o contato.</p></div>
+  <div class="ok"><span>✓</span><p><b>"Como funciona":</b> ganhou o prazo "Entregamos até 7 dias" e os contatos de WhatsApp e e-mail.</p></div>
+  <div class="ok"><span>✓</span><p><b>Entrada do site:</b> faixa "Quem já levou, e por quanto", com fotos e vídeos de quem arrematou.</p></div>
+  <div class="shots">
+    <figure><img src="quem-somos-topo.png" alt=""><figcaption>"Quem somos": a empresa se apresenta</figcaption></figure>
+    <figure><img src="quem-somos-dados.png" alt=""><figcaption>CNPJ, sede e galpão à vista</figcaption></figure>
+    <figure><img src="rodape.png" alt=""><figcaption>Rodapé com CNPJ, WhatsApp e e-mail</figcaption></figure>
+  </div>
+  <div class="rod"><span>Leilão no Zap · Credibilidade do site · 30/11/2026</span><span>3</span></div>
+</section>
+
+<section class="pg">
+  <div class="topo"><img src="../../marca/kit-logos/2-logo-horizontal-letra-azul-fundo-branco.jpg" alt=""><span>10/11/2026 e 28/11/2026</span></div>
+  <p class="eyebrow">10/11/2026 · Google</p>
+  <h1>Ser encontrada no Google</h1>
+  <p>Quem desconfia pesquisa o nome da empresa no Google. Antes, o Google lia todas as páginas do site como se fossem a página inicial e não conhecia nenhum produto.</p>
+  <div class="ok"><span>✓</span><p><b>Cada página pública com título e descrição próprios.</b> Carrinho, rastreio e conta da pessoa ficam fora da busca.</p></div>
+  <div class="ok"><span>✓</span><p><b>Dados oficiais da empresa entregues ao Google:</b> nome, CNPJ e endereço, no formato que ele entende.</p></div>
+  <div class="ok"><span>✓</span><p><b>Mapa do site para o Google:</b> eram 10 endereços fixos. Hoje são <b>315</b> (conferido em 30/11), com as páginas públicas e os produtos à venda.</p></div>
+  <p class="eyebrow" style="margin-top:9mm">28/11/2026 · Prova social</p>
+  <h1>"É de verdade?" respondido no site</h1>
+  <p>Vídeos de clientes recebendo o produto são a melhor resposta para quem acha que é golpe. Em 28/11, três vídeos novos entraram em primeiro lugar na faixa "Quem já levou, e por quanto":</p>
+  <div class="ok"><span>✓</span><p><b>iPhone 18 Pro Max arrematado por R$ 7.750</b>, com a pergunta "é golpe ou não é?" respondida na entrega.</p></div>
+  <div class="ok"><span>✓</span><p><b>"Esses iPhones já têm dono"</b>, a compilação das entregas de iPhone.</p></div>
+  <div class="ok"><span>✓</span><p><b>"Virou presente da filha"</b>, um cliente que achou que era brincadeira e recebeu o iPhone.</p></div>
+  <p>Hoje a faixa tem <b>13 provas no ar, 9 delas em vídeo</b>.</p>
+  <div class="rod"><span>Leilão no Zap · Credibilidade do site · 30/11/2026</span><span>4</span></div>
+</section>
+
+<section class="pg">
+  <div class="topo"><img src="../../marca/kit-logos/2-logo-horizontal-letra-azul-fundo-branco.jpg" alt=""><span>Conferido em 30/11/2026</span></div>
+  <p class="eyebrow">Conferido no site em 30/11/2026</p>
+  <h1>Está tudo no ar</h1>
+  <div class="ok"><span>✓</span><p>Página <b>leilaonozap.net/quem-somos</b> abrindo, com razão social, CNPJ, sede e galpão.</p></div>
+  <div class="ok"><span>✓</span><p><b>CNPJ no rodapé</b> e nos dados da empresa entregues ao Google.</p></div>
+  <div class="ok"><span>✓</span><p><b>Mapa do site</b> com 315 endereços.</p></div>
+  <div class="ok"><span>✓</span><p><b>Faixa de provas</b> com os 3 vídeos de 28/11 em primeiro lugar.</p></div>
+  <h2>Próximos passos para ainda mais credibilidade</h2>
+  <table>
+    <tr><th>O que fazer</th><th>Por quê</th></tr>
+    <tr><td><b>Corrigir o link do Instagram no site</b>: hoje o rodapé e os dados do Google apontam para @leilaonozap, e o perfil oficial é @leilaonozapoficial</td><td>quem clica precisa cair no perfil certo, com as entregas e os arremates</td></tr>
+    <tr><td>Cadastrar o site no <b>Google Search Console</b> e enviar o mapa do site</td><td>o Google passa a mostrar o site mais rápido na busca pelo nome</td></tr>
+    <tr><td>Criar o perfil no <b>Google Meu Negócio</b>, com o endereço</td><td>a empresa aparece no mapa, com fotos e avaliações</td></tr>
+    <tr><td>Criar o perfil no <b>Reclame Aqui</b></td><td>é o primeiro lugar onde quem desconfia vai conferir</td></tr>
+    <tr><td>Definir com o jurídico se o prazo de "até 7 dias" é em dias corridos ou úteis</td><td>promessa clara evita reclamação</td></tr>
+  </table>
+  <div class="fecho"><p>O site agora responde às perguntas de quem desconfia: <b>quem somos, onde estamos, quais são as regras, como falar com a gente</b> e <b>quem já recebeu</b>. É o que transforma visita em primeiro lance.</p></div>
+  <div class="rod"><span>Leilão no Zap · Credibilidade do site · 30/11/2026</span><span>5</span></div>
+</section>
+</body></html>
