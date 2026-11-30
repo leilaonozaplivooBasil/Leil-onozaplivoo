@@ -28,6 +28,16 @@ def banner(nome, fundo, arq, alt, xc, limpa=False):
         ('frase', frase(760, [('Lances a partir de só ', BR), (f'R$ {LANCE}!', OURO)])),
         ('botao', botao(900, 'VER LOTES · DÊ SEU LANCE')), ('risco', risco(968)),
         ('rodape', rodape('móveis, eletro e tecnologia · o preço de mercado de cada item à vista'))])
+def banner_foto(nome, fundo):   # foto inteira do Gamma (personagem já na cena)
+    salvar(nome, [('foto', foto(fundo)), ('escurece', escurecer()), ('logo', logo()),
+        ('titulo-1', branco3d((CX, 435), 'ARREMATE LOTES', caber('ARREMATE LOTES', AN, 170, 760))),
+        ('titulo-2', ouro3d((CX, 610), 'NO ATACADO.', caber('NO ATACADO.', AN, 200, 760))),
+        ('frase', frase(760, [('Lances a partir de só ', BR), (f'R$ {LANCE}!', OURO)])),
+        ('botao', botao(900, 'VER LOTES · DÊ SEU LANCE')), ('risco', risco(968)),
+        ('rodape', rodape('TVs, geladeiras, lavadoras, fogões, pneus e mais · produtos de saldo'))])
+g['OUT'] = OUT
+if len(sys.argv) > 4 and sys.argv[4] == 'foto':
+    banner_foto('C-lotes-atacado-LEILA-cena', FUNDO_A); banner_foto('D-lotes-atacado-LEILOEIRO-cena', FUNDO_B); sys.exit()
 OUT_MOLDE = OUT
 g['OUT'] = OUT
 banner('A-lotes-atacado-LEILA', FUNDO_A, '/home/user/Leil-onozaplivoo/marketing/semana-2026-11-09/quarta-11-11-iphone18/fonte/fotos/leila-apontando-4x.png', 980, 690, True)
