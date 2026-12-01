@@ -139,3 +139,24 @@ salva(cta(1350), '7-cta')
 # STORIES (1080x1920) e VENDEDORES
 salva(capa(1920, 'toque no link  ↓'), 'STORY-1-capa'); salva(cta(1920, 'LINK AQUI  ↓', 'toque no link do story'), 'STORY-2-cta')
 salva(capa(1350, 'o link está na mensagem  ↓'), 'VENDEDORES-capa-feed'); salva(cta(1920, 'LINK NA MENSAGEM', 'é só tocar no link que eu te mandei'), 'VENDEDORES-status')
+
+# CAPA v2 (pedido da Natália 01/12): FOTOS REAIS dos lotes na capa, no lugar da cena de IA.
+# Só fotos já conferidas sem etiqueta/nome do fornecedor: TVs 3004/3001, eletro 3003, notebooks 3001.
+def capa_real(H, rodape='arrasta pro lado  →'):
+    b = fundo(H); hf = int(H * .60); g = 8
+    m = [(('LZ-TJ8FG2', 3004), (0, 0, 640, hf // 2 + 60)), (('LZ-X2V79J', 3003), (640 + g, 0, W, hf // 2 + 60)),
+         (('LZ-DEEA4S', 3001), (0, hf // 2 + 60 + g, 430, hf)), (('LZ-TJ8FG2', 3001), (430 + g, hf // 2 + 60 + g, W, hf))]
+    for (c, n), (x0, y0, x1, y1) in m: b.paste(recorte(foto(c, n), x1 - x0, y1 - y0, fy=.45), (x0, y0))
+    gr = Image.new('RGBA', (W, H)); gd = ImageDraw.Draw(gr)
+    for y in range(H): gd.line([(0, y), (W, y)], fill=(5, 34, 21, int(255 * min(1, max(0, (y - hf * .72) / (hf * .30))))))
+    for y in range(160): gd.line([(0, y), (W, y)], fill=(5, 34, 21, int(150 * (1 - y / 160))))
+    b.alpha_composite(gr); d = ImageDraw.Draw(b)
+    lg = LOGO.copy(); lg.thumbnail((220, 220)); b.alpha_composite(lg, (W - lg.width - 40, 30))
+    pil(d, 250, 72, '📸 FOTOS REAIS DOS LOTES'.replace('📸 ', '● '), F('Black', 30), VERM, BR, 26)
+    y0 = hf + (H - hf) * .14
+    cola(b, branco('ARREMATE LOTES', caber('ARREMATE LOTES', AN, 150, 980)), W / 2, y0)
+    cola(b, ouro('NO ATACADO.', caber('NO ATACADO.', AN, 180, 980)), W / 2, y0 + 165); d = ImageDraw.Draw(b)
+    d.text((W / 2, y0 + 295), 'TVs, geladeiras, notebooks e muito mais', font=F('Black', 40), fill=BR, anchor='mm')
+    d.text((W / 2, y0 + 345), 'lotes fechados de grandes varejistas', font=F('Bold', 34), fill=MENTA, anchor='mm')
+    pil(d, W / 2, H - 70, rodape, F('Black', 34), NEON, VE, 36); return b
+salva(capa_real(1350), '1-capa'); salva(capa_real(1920, 'toque no link  ↓'), 'STORY-1-capa'); salva(capa_real(1350, 'o link está na mensagem  ↓'), 'VENDEDORES-capa-feed')
