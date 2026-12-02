@@ -5,10 +5,7 @@ CAR = '/home/user/Leil-onozaplivoo/marketing/semana-2026-11-30/carrossel-lotes/f
 _meu = os.path.abspath(__file__); __file__ = CAR; exec(open(CAR).read().split('\n# 1 · CAPA')[0]); __file__ = _meu
 OUT = os.path.dirname(os.path.dirname(_meu)); B = '/tmp/claude-0/-home-user/0ed67ded-c847-5a23-a4f2-d97436f79693/scratchpad/bast'
 fo = lambda n: Image.open(f'{B}/{n}.jpg').convert('RGB'); H = 1920
-def espaco(b, y0, y1, txt):
-    d = ImageDraw.Draw(b)
-    for x in range(120, W - 120, 36): d.line([(x, y0), (x + 18, y0)], fill=(255, 255, 255, 150), width=4); d.line([(x, y1), (x + 18, y1)], fill=(255, 255, 255, 150), width=4)
-    d.text((W / 2, (y0 + y1) / 2), txt, font=F('Bold', 32), fill=(255, 255, 255, 140), anchor='mm')
+def espaco(b, y0, y1, txt): pass  # 02/12: sem tracejado (a figurinha não cobria as linhas); fica só o espaço limpo
 def seta(b, x, y):
     d = ImageDraw.Draw(b); d.polygon([(x - 40, y), (x + 40, y), (x, y + 46)], fill=NEON)
 
