@@ -24,8 +24,9 @@ def faixa(d, y, t, f, fu, co, px=34): pil(d, W / 2, y, t, f, fu, co, px)
 
 # 1 · CAPA — a pergunta
 b = foto_cheia(Q[1]); d = ImageDraw.Draw(b)
-cola(b, branco('COMO UM', AN(110)), W / 2, 130); cola(b, branco('GUARDA-ROUPA DE LOJA', AN(100)), W / 2, 245)
-cola(b, ouro('SAI POR MENOS', AN(130)), W / 2, 380); cola(b, ouro('DA METADE?', AN(150)), W / 2, 530); d = ImageDraw.Draw(b)
+# capa dentro da área que aparece na grade do perfil (3:4, corta ~70px de cada lado): títulos até 880px
+cola(b, branco('COMO UM', AN(110)), W / 2, 130); cola(b, branco('GUARDA-ROUPA DE LOJA', caber('GUARDA-ROUPA DE LOJA', AN, 100, 880)), W / 2, 245)
+cola(b, ouro('SAI POR MENOS', caber('SAI POR MENOS', AN, 130, 880)), W / 2, 380); cola(b, ouro('DA METADE?', AN(150)), W / 2, 530); d = ImageDraw.Draw(b)
 faixa(d, 1180, 'e não é 1… são 93 😳'.replace(' 😳', ''), F('Black', 44), VERM, BR)
 faixa(d, 1270, 'arrasta que eu te explico  →', F('Black', 34), NEON, VE)
 nota(d, 'foto ilustrativa de modelo do lote', 1325)
