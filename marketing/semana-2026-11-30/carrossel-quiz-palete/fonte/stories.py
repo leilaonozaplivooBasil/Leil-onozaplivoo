@@ -15,7 +15,7 @@ for i, (nome, chamada, extra) in enumerate(TELAS, 1):
     m = Image.new('L', s.size); ImageDraw.Draw(m).rounded_rectangle((0, 0, s.width - 1, s.height - 1), 44, fill=255); c = Image.new('RGBA', s.size); c.paste(s, (0, 0), m)
     b = fundo(H); logo(b, 50 if extra else 70, 190 if extra else 220)
     cy = 960 if extra == 0 else 700; cola(b, c, W / 2, cy, a=160); d = ImageDraw.Draw(b)
-    if extra == 0: pil(d, W / 2, 1790, chamada, F('Black', 36), NEON, VE, 38)
+    if extra == 0: pil(d, W / 2, 1640, chamada, F('Black', 36), NEON, VE, 38)
     elif extra == 1:  # espaço para a caixinha de pergunta
         pil(d, W / 2, 1250, chamada, F('Black', 34), OURO, VE, 32); d.polygon([(W / 2 - 40, 1305), (W / 2 + 40, 1305), (W / 2, 1350)], fill=NEON)
     else:  # espaço para a figurinha de link do WhatsApp

@@ -31,7 +31,7 @@ salva(b, '1-capa-quanto-voce-pagaria')
 # 2 · O QUE TEM DENTRO
 b = fundo(1350); d = ImageDraw.Draw(b); pg(d, 2)
 cola(b, branco('O QUE TEM', AN(120)), W / 2, 170); cola(b, ouro('DENTRO?', AN(150)), W / 2, 310)
-c = cartao_foto(FOTO, 900, 506, 12, 34); cola(b, c, W / 2, 680, -1.5); d = ImageDraw.Draw(b)
+c = cartao_foto(FOTO, 900, 506, 12, 34); cola(b, c, W / 2, 680, 0); d = ImageDraw.Draw(b)
 seta_curva(d, (720, 1005), (400, 850)); pil(d, 740, 1040, 'Kärcher K5 · R$ 997 nas lojas', F('Black', 32), OURO, VE, 26)
 lista = [('3 lavadoras de alta pressão', 'até R$ 2.691'), ('Fechadura digital + câmera Wi-Fi', 'R$ 504 · R$ 596'), ('5 aparelhos de jantar', 'até R$ 877'), ('Furadeira, parafusadeira, secador…', 'e mais 12 itens')]
 for i, (t, p) in enumerate(lista):
