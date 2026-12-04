@@ -28,10 +28,15 @@ def quadro(t):
     ta = t - LEAD
     if 2.5 <= ta < 8.1:  # o site (a carga no ar) e o que vem nela
         b = BG.copy()
-        if ta < 5.0:
-            k = (ta - 2.5) / 2.5; i = int(round(182 + 30 * k)); cola(b, celular(fr('g6', i), 740, 1290), W / 2, 1075); topo(b, 'NO SITE AGORA:', 'COMPRE AGORA', ta - 2.5)
+        if ta < 4.3:  # imagem real do nosso galpão (bastidores), placa do caminhão borrada
+            D_ = '/tmp/claude-0/-home-user/0ed67ded-c847-5a23-a4f2-d97436f79693/scratchpad/real/desc'; fs = sorted(os.listdir(D_)); i = min(len(fs) - 1, int((ta - 2.5) * 30))
+            b = Image.open(f'{D_}/{fs[i]}').convert('RGBA'); g = Image.new('RGBA', (W, H)); gd = ImageDraw.Draw(g)
+            for y in range(520): gd.line([(0, y), (W, y)], fill=(5, 34, 21, int(200 * (1 - y / 520))))
+            b.alpha_composite(g); topo(b, 'BASTIDORES DO', 'NOSSO GALPÃO', ta - 2.5)
+        elif ta < 6.0:
+            k = (ta - 4.3) / 1.7; i = int(round(182 + 30 * k)); cola(b, celular(fr('g6', i), 740, 1290), W / 2, 1075); topo(b, 'NO SITE AGORA:', 'COMPRE AGORA', ta - 4.3)
         else:
-            u = ta - 5.0; a = SL3.resize((900, 1125), Image.LANCZOS); mk = Image.new('L', a.size); ImageDraw.Draw(mk).rounded_rectangle((0, 0, 899, 1124), 40, fill=255)
+            u = ta - 6.0; a = SL3.resize((900, 1125), Image.LANCZOS); mk = Image.new('L', a.size); ImageDraw.Draw(mk).rounded_rectangle((0, 0, 899, 1124), 40, fill=255)
             c = Image.new('RGBA', a.size); c.paste(a, (0, 0), mk); cola(b, c, W / 2, 1040, esc=.92 + .08 * ease(u / .3)); topo(b, 'E AINDA VEM:', '373 PEÇAS', u)
         d = ImageDraw.Draw(b); d.text((W / 2, 1720), 'itens de devolução e com avaria · vendidos no estado', font=F('Bold', 24), fill=MENTA, anchor='mm')
         leg(b, ta); return b
@@ -42,7 +47,7 @@ def quadro(t):
         d.text((W / 2, 880), 'e escreve:', font=F('Black', 46), fill=BR, anchor='mm')
         cola(b, pill_img('LOTE 97 MIL', AN(90), OURO, VE, 46), W / 2, 1010, -2, esc=max(.01, mola(u - .4)))
         d = ImageDraw.Draw(b); d.text((W / 2, 1170), 'o gerente te manda a lista completa', font=F('Black', 40), fill=MENTA, anchor='mm')
-        pil(d, W / 2, 1290, 'UMA CARGA SÓ · QUEM FECHAR PRIMEIRO LEVA', F('Black', 34), VERM, BR, 30)
+        cola(b, pill_img('UMA CARGA SÓ · QUEM FECHAR PRIMEIRO LEVA', F('Black', 34), VERM, BR), W / 2, 1290); d = ImageDraw.Draw(b)
         d.text((W / 2, 1400), 'carga no RJ · itens de devolução e com avaria, vendidos no estado', font=F('Bold', 26), fill=MENTA, anchor='mm')
         b.alpha_composite(LOGO, ((W - LOGO.width) // 2, 1520)); leg(b, ta); return b
     b = leila(LP, DP, max(0, ta)); topo_leila(b, ta)
@@ -59,7 +64,7 @@ def quadro(t):
         if ta > 13.55:
             s = Image.new('RGBA', (900, 190)); d = ImageDraw.Draw(s); d.rounded_rectangle((0, 0, 899, 189), 40, fill=OURO, outline=BR, width=6)
             d.text((40, 95), 'AQUI', font=AN(60), fill=VE, anchor='lm'); d.text((860, 95), 'R$ 97 MIL', font=AN(110), fill=VE, anchor='rm'); cola(b, s, W / 2, 380, 1, esc=max(.01, mola(ta - 13.55)))
-        if ta > 16.35: cola(b, pill_img('MENOS DA METADE!', AN(64), NEON, VE), W / 2, 545, -2, esc=max(.01, mola(ta - 16.35)))
+        if ta > 16.35: cola(b, pill_img('MENOS DA METADE!', AN(80), NEON, VE), W / 2, 1560, -2, esc=max(.01, mola(ta - 16.35)))
         if ta < 9.7 and ta > 8.1: cola(b, branco_txt('PRESTA ATENÇÃO', AN(100)), W / 2, 200, esc=max(.01, mola(ta - 8.1))); cola(b, ouro_txt('NA CONTA', AN(130)), W / 2, 340)
     else:
         cola(b, branco_txt('UMA CARGA SÓ', AN(120)), W / 2, 210, esc=max(.01, mola(ta - 17.5))); cola(b, ouro_txt('QUEM FECHAR', AN(110)), W / 2, 350); cola(b, ouro_txt('PRIMEIRO LEVA', AN(110)), W / 2, 470)
