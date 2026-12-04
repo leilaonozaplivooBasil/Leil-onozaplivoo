@@ -8,8 +8,8 @@ TEN = '/home/user/Leil-onozaplivoo/marketing/videos/2026-12-01-lote-tenis/fonte/
 _meu = os.path.abspath(__file__); __file__ = TEN; exec(open(TEN).read().split('\ndef quadro(t):')[0]); __file__ = _meu
 AQ = os.path.dirname(_meu); OUT = os.path.dirname(AQ); C = '/tmp/claude-0/-home-user/0ed67ded-c847-5a23-a4f2-d97436f79693/scratchpad/cnpj'
 LEAD = 0.3; DUR = 53.4; TOT = LEAD + DUR + 0.8
-G2 = json.load(open(f'{C}/g2/meta.json')); G3 = json.load(open(f'{C}/g3/meta.json')); G4 = json.load(open(f'{C}/g4/meta.json'))
-def fr(g, i): return Image.open(f'{C}/{g}/{({"g2": G2, "g3": G3, "g4": G4}[g])[i]["f"]}').convert('RGB')
+G2 = json.load(open(f'{C}/g2/meta.json')); G3 = json.load(open(f'{C}/g3/meta.json')); G4 = json.load(open(f'{C}/g4/meta.json')); G5 = json.load(open(f'{C}/g5/meta.json')); G6 = json.load(open(f'{C}/g6/meta.json'))
+def fr(g, i): return Image.open(f'{C}/{g}/{({"g2": G2, "g3": G3, "g4": G4, "g5": G5, "g6": G6}[g])[i]["f"]}').convert('RGB')
 FOTO = Image.open('/tmp/claude-0/-home-user/0ed67ded-c847-5a23-a4f2-d97436f79693/scratchpad/dois/foto/m57.jpg').convert('RGB')
 _bx = (625, 408, 690, 452); FOTO.paste(FOTO.crop(_bx).filter(ImageFilter.GaussianBlur(10)), _bx[:2])
 ARTE93 = Image.open('/home/user/Leil-onozaplivoo/marketing/semana-2026-11-30/carrossel-93-guarda-roupas/1-capa-93-guarda-roupas.jpg').convert('RGB')
@@ -19,17 +19,31 @@ def leila_frames(nome):
     return sorted(os.listdir(d)), d
 L1, D1 = leila_frames('leila1'); L2, D2 = leila_frames('leila2')
 def leila(lista, d, u): return Image.open(f'{d}/{lista[min(len(lista) - 1, int(u * 30))]}').convert('RGBA')
+F7N = Image.open(f'{C}/7n-borrado.jpg').convert('RGB')
+FOTOS_LOTE = {'LZ-M57Q5V': FOTO, 'LZ-7N39ND': F7N}
 def tela_lote(i, g='g3'):
-    m = (G3 if g == 'g3' else G2)[i]; im = fr(g, i); S = im.width / 390
-    for r in m.get('im', []):
+    m = {'g2': G2, 'g3': G3, 'g4': G4, 'g5': G5, 'g6': G6}[g][i]; im = fr(g, i); S = im.width / 390
+    FOTO_ = FOTOS_LOTE.get(m.get('cod', 'LZ-M57Q5V' if g == 'g3' else ''))
+    for r in (m.get('im', []) if FOTO_ is not None else []):
         x, y, w, h = [int(v * S) for v in (r['x'], r['y'], r['w'], r['h'])]
-        k = max(w / FOTO.width, h / FOTO.height); s = FOTO.resize((int(FOTO.width * k) + 1, int(FOTO.height * k) + 1), Image.LANCZOS)
+        k = max(w / FOTO_.width, h / FOTO_.height); s = FOTO_.resize((int(FOTO_.width * k) + 1, int(FOTO_.height * k) + 1), Image.LANCZOS)
         s = s.crop(((s.width - w) // 2, (s.height - h) // 2, (s.width - w) // 2 + w, (s.height - h) // 2 + h)); mk = Image.new('L', (w, h)); ImageDraw.Draw(mk).rounded_rectangle((0, 0, w - 1, h - 1), int(12 * S), fill=255); im.paste(s, (x, y), mk)
     if m.get('tap'):
         d = ImageDraw.Draw(im, 'RGBA'); cx, cy = m['tap']['x'] * S, m['tap']['y'] * S; d.ellipse((cx - 60, cy - 60, cx + 60, cy + 60), outline=(255, 255, 255, 220), width=12); d.ellipse((cx - 40, cy - 40, cx + 40, cy + 40), fill=(255, 255, 255, 160))
     return im
 # trechos da gravação: (início, fim, fonte, primeiro quadro, último quadro)
-SEG = [(8.5, 17.7, 'g4', 0, 36), (17.7, 23.6, 'g4', 37, 70), (23.6, 35.2, 'g3', 0, 22), (35.2, 38.2, 'g2', 57, 60), (38.2, 42.4, 'g3', 23, 45)]
+SEG = [(8.5, 14.15, 'g4', 0, 36),     # "lotes fechados de grandes varejistas: eletrônicos, eletro, utilidades e móveis" -> Painel
+       (14.15, 17.7, 'g6', 0, 30),     # "lances a partir de R$ 2.241" -> o lote de móveis com lance de R$ 2.241
+       (17.7, 20.3, 'g6', 31, 43),     # "entrar pelo link da bio, tocar em Lucre" -> site abrindo + toque em Lucre
+       (20.3, 22.1, 'g4', 0, 10),      # "Painel do Arrematante"
+       (22.1, 23.6, 'g4', 37, 60),     # "e escolher o seu lote" -> aba Lotes
+       (23.6, 25.9, 'g6', 54, 59),     # "olha esse aqui: 22 produtos" -> topo do lote LZ-M57Q5V
+       (25.9, 27.0, 'g6', 60, 118),    # rola até a lista
+       (27.0, 31.6, 'g6', 119, 167),   # "lavadoras, fechadura digital e câmera... quase 10 mil nas lojas" -> lista com preços das lojas
+       (31.6, 35.2, 'g6', 168, 181),   # "lance a partir de R$ 5.477" -> o lance no site
+       (35.2, 38.2, 'g5', 3, 12),      # "algumas cargas nem vão pra leilão" -> aba Cargas fechadas, aviso COMPRE AGORA · NÃO É LEILÃO
+       (38.2, 42.4, 'g5', 13, 75),     # "preço fixo, quem fechar primeiro leva" -> cartões Compre agora
+       (42.4, 45.0, 'g6', 182, 212)]   # "como essa, com 93 guarda-roupas" -> a carga LZ-KWNCJ8 no site
 LEG = [(0.1, 1.1, 'Tem *CNPJ?*'), (1.1, 2.7, 'Então presta atenção!'), (2.7, 5.55, 'Amanhã, *sábado*, a partir das *15h*'), (5.55, 8.45, '*15 lotes* vão a leilão aqui!'),
        (8.45, 14.15, 'Lotes fechados de *grandes varejistas*'), (14.15, 17.7, 'lances a partir de *R$ 2.241*'), (17.7, 20.3, 'Entra pelo *link da bio*'), (20.3, 23.6, '*Lucre › Painel do Arrematante*'),
        (23.6, 29.4, 'Olha esse: *22 produtos*'), (29.4, 31.6, 'quase *R$ 10 mil* nas lojas'), (31.6, 35.2, 'lance a partir de *R$ 5.477*'), (35.2, 38.15, 'E tem carga que *nem vai pra leilão!*'),
@@ -56,22 +70,25 @@ def quadro_orig(t):
                 cola(b, pill_img('WhatsApp (21) 97190-4261', F('Black', 40), NEON, VE), W / 2, 430)
         legenda(b, ta); return b
     b = BG.copy()
-    if 42.4 <= ta < 45.0:
+    if False:
         u = ta - 42.4; a = ARTE93.resize((900, 1125), Image.LANCZOS); mk = Image.new('L', a.size); ImageDraw.Draw(mk).rounded_rectangle((0, 0, 899, 1124), 40, fill=255)
         c = Image.new('RGBA', a.size); c.paste(a, (0, 0), mk); cola(b, c, W / 2, 1000, esc=.9 + .1 * ease(u / .3))
         topo(b, 'COMPRE AGORA', 'CARGA DE R$ 97 MIL', u)
     else:
         a, z, g, i0, i1 = next(s for s in SEG if s[0] <= ta < s[1]); k = (ta - a) / (z - a); i = int(round(i0 + (i1 - i0) * k))
-        im = tela_lote(i, g) if g == 'g3' else fr(g, i)
+        im = tela_lote(i, g) if g in ('g3', 'g6') else fr(g, i)
         cola(b, celular(im, 740, 1290), W / 2 - 60, 1075)
-        if ta < 17.7: tit, u0 = ('PAINEL DO', 'ARREMATANTE'), 8.5
-        elif ta < 23.6: tit, u0 = ('ESCOLHA', 'O SEU LOTE'), 17.7
-        elif ta < 35.2: tit, u0 = ('LEILÃO', 'AMANHÃ · 15H07'), 23.6
-        else: tit, u0 = ('NEM VAI PRA LEILÃO:', 'COMPRE AGORA'), 35.2
+        if ta < 14.15: tit, u0 = ('LOTES FECHADOS', 'DE GRANDES VAREJISTAS'), 8.5
+        elif ta < 17.7: tit, u0 = ('LANCES A PARTIR', 'DE R$ 2.241'), 14.15
+        elif ta < 20.3: tit, u0 = ('LINK DA BIO', '› TOCA EM LUCRE'), 17.7
+        elif ta < 23.6: tit, u0 = ('PAINEL DO', 'ARREMATANTE'), 20.3
+        elif ta < 35.2: tit, u0 = ('LEILÃO', 'AMANHÃ · 15H'), 23.6  # os 15 lotes fecham um atrás do outro, das 15h às 15h07
+        elif ta < 42.4: tit, u0 = ('NEM VAI PRA LEILÃO:', 'COMPRE AGORA'), 35.2
+        else: tit, u0 = ('COMPRE AGORA', '93 GUARDA-ROUPAS'), 42.4
         topo(b, *tit, ta - u0)
         if 23.6 <= ta < 35.2:
-            if ta > 29.4: cola(b, pill_img('~R$ 9.800 nas lojas', F('Black', 38), BR, VE), 330, 1470, -4, esc=max(.01, mola(ta - 29.4)))
-            if ta > 31.6: cola(b, pill_img('lance a partir de R$ 5.477', F('Black', 38), OURO, VE), 700, 1590, 3, esc=max(.01, mola(ta - 31.6)))
+            if ta > 29.4: cola(b, pill_img('~R$ 9.800 nas lojas', F('Black', 38), BR, VE), 340, 1400, -4, esc=max(.01, mola(ta - 29.4)))
+            if ta > 31.6: cola(b, pill_img('lance a partir de R$ 5.477', F('Black', 38), OURO, VE), 380, 1510, 2, esc=max(.01, mola(ta - 31.6)))
         d = ImageDraw.Draw(b); d.text((W / 2, 1735), 'devoluções de loja · podem vir com avaria · vendidos no estado', font=F('Bold', 24), fill=MENTA, anchor='mm')
         leiloeiro_l(b, ta)
     legenda(b, ta); return b
