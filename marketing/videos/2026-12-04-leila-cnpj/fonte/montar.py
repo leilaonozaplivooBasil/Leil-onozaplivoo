@@ -8,8 +8,8 @@ TEN = '/home/user/Leil-onozaplivoo/marketing/videos/2026-12-01-lote-tenis/fonte/
 _meu = os.path.abspath(__file__); __file__ = TEN; exec(open(TEN).read().split('\ndef quadro(t):')[0]); __file__ = _meu
 AQ = os.path.dirname(_meu); OUT = os.path.dirname(AQ); C = '/tmp/claude-0/-home-user/0ed67ded-c847-5a23-a4f2-d97436f79693/scratchpad/cnpj'
 LEAD = 0.3; DUR = 53.4; TOT = LEAD + DUR + 0.8
-G2 = json.load(open(f'{C}/g2/meta.json')); G3 = json.load(open(f'{C}/g3/meta.json'))
-def fr(g, i): return Image.open(f'{C}/{g}/{(G2 if g == "g2" else G3)[i]["f"]}').convert('RGB')
+G2 = json.load(open(f'{C}/g2/meta.json')); G3 = json.load(open(f'{C}/g3/meta.json')); G4 = json.load(open(f'{C}/g4/meta.json'))
+def fr(g, i): return Image.open(f'{C}/{g}/{({"g2": G2, "g3": G3, "g4": G4}[g])[i]["f"]}').convert('RGB')
 FOTO = Image.open('/tmp/claude-0/-home-user/0ed67ded-c847-5a23-a4f2-d97436f79693/scratchpad/dois/foto/m57.jpg').convert('RGB')
 _bx = (625, 408, 690, 452); FOTO.paste(FOTO.crop(_bx).filter(ImageFilter.GaussianBlur(10)), _bx[:2])
 ARTE93 = Image.open('/home/user/Leil-onozaplivoo/marketing/semana-2026-11-30/carrossel-93-guarda-roupas/1-capa-93-guarda-roupas.jpg').convert('RGB')
@@ -29,7 +29,7 @@ def tela_lote(i, g='g3'):
         d = ImageDraw.Draw(im, 'RGBA'); cx, cy = m['tap']['x'] * S, m['tap']['y'] * S; d.ellipse((cx - 60, cy - 60, cx + 60, cy + 60), outline=(255, 255, 255, 220), width=12); d.ellipse((cx - 40, cy - 40, cx + 40, cy + 40), fill=(255, 255, 255, 160))
     return im
 # trechos da gravação: (início, fim, fonte, primeiro quadro, último quadro)
-SEG = [(8.5, 17.7, 'g2', 0, 26), (17.7, 23.6, 'g2', 27, 50), (23.6, 35.2, 'g3', 0, 22), (35.2, 38.2, 'g2', 57, 60), (38.2, 42.4, 'g3', 23, 45)]
+SEG = [(8.5, 17.7, 'g4', 0, 36), (17.7, 23.6, 'g4', 37, 70), (23.6, 35.2, 'g3', 0, 22), (35.2, 38.2, 'g2', 57, 60), (38.2, 42.4, 'g3', 23, 45)]
 LEG = [(0.1, 1.1, 'Tem *CNPJ?*'), (1.1, 2.7, 'Então presta atenção!'), (2.7, 5.55, 'Amanhã, *sábado*, a partir das *15h*'), (5.55, 8.45, '*15 lotes* vão a leilão aqui!'),
        (8.45, 14.15, 'Lotes fechados de *grandes varejistas*'), (14.15, 17.7, 'lances a partir de *R$ 2.241*'), (17.7, 20.3, 'Entra pelo *link da bio*'), (20.3, 23.6, '*Lucre › Painel do Arrematante*'),
        (23.6, 29.4, 'Olha esse: *22 produtos*'), (29.4, 31.6, 'quase *R$ 10 mil* nas lojas'), (31.6, 35.2, 'lance a partir de *R$ 5.477*'), (35.2, 38.15, 'E tem carga que *nem vai pra leilão!*'),
@@ -63,22 +63,22 @@ def quadro(t):
     else:
         a, z, g, i0, i1 = next(s for s in SEG if s[0] <= ta < s[1]); k = (ta - a) / (z - a); i = int(round(i0 + (i1 - i0) * k))
         im = tela_lote(i, g) if g == 'g3' else fr(g, i)
-        cola(b, celular(im, 740, 1290), W / 2 + 70, 1075)
-        if ta < 17.7: tit, u0 = ('LOTES FECHADOS', 'DE GRANDES VAREJISTAS'), 8.5
-        elif ta < 23.6: tit, u0 = ('LINK DA BIO ›', 'LUCRE › PAINEL'), 17.7
+        cola(b, celular(im, 740, 1290), W / 2 - 60, 1075)
+        if ta < 17.7: tit, u0 = ('PAINEL DO', 'ARREMATANTE'), 8.5
+        elif ta < 23.6: tit, u0 = ('ESCOLHA', 'O SEU LOTE'), 17.7
         elif ta < 35.2: tit, u0 = ('LEILÃO', 'AMANHÃ · 15H07'), 23.6
         else: tit, u0 = ('NEM VAI PRA LEILÃO:', 'COMPRE AGORA'), 35.2
         topo(b, *tit, ta - u0)
         if 23.6 <= ta < 35.2:
             if ta > 29.4: cola(b, pill_img('~R$ 9.800 nas lojas', F('Black', 38), BR, VE), 330, 1470, -4, esc=max(.01, mola(ta - 29.4)))
-            if ta > 31.6: cola(b, pill_img('lance a partir de R$ 5.477', F('Black', 38), OURO, VE), 790, 1590, 3, esc=max(.01, mola(ta - 31.6)))
+            if ta > 31.6: cola(b, pill_img('lance a partir de R$ 5.477', F('Black', 38), OURO, VE), 700, 1590, 3, esc=max(.01, mola(ta - 31.6)))
         d = ImageDraw.Draw(b); d.text((W / 2, 1735), 'devoluções de loja · podem vir com avaria · vendidos no estado', font=F('Bold', 24), fill=MENTA, anchor='mm')
         leiloeiro_l(b, ta)
     legenda(b, ta); return b
 LEILA_MINI = Image.open(f'{C}/leila-mini.png').convert('RGBA') if os.path.exists(f'{C}/leila-mini.png') else None
 def leiloeiro_l(b, ta):
     if LEILA_MINI is None: return
-    bob = 6 * np.sin(ta * 4); b.alpha_composite(LEILA_MINI, (10, int(H - LEILA_MINI.height - 190 + bob)))
+    bob = 6 * np.sin(ta * 4); b.alpha_composite(LEILA_MINI, (W - LEILA_MINI.width + 30, int(H - LEILA_MINI.height - 190 + bob)))  # recorte limpo, sem borda (João 04/12)
 def pill_img(t, f, fu, co, px=30):
     d0 = ImageDraw.Draw(Image.new('L', (1, 1))); w = int(d0.textlength(t, font=f) + 2 * px); h = int(f.size * 1.6)
     s = Image.new('RGBA', (w + 8, h + 8)); d = ImageDraw.Draw(s); d.rounded_rectangle((0, 0, w, h), h // 2, fill=fu, outline=BR, width=4); d.text((w / 2, h / 2), t, font=f, fill=co, anchor='mm'); return s
