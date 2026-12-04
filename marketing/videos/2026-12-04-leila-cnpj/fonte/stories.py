@@ -12,24 +12,23 @@ def cartao(t1, t2, cor, w=440, h=250):
     d.text((w / 2, 95), t1, font=caber(t1, AN, 76, w - 40), fill=VE, anchor='mm'); d.text((w / 2, 180), t2, font=F('Black', 34), fill=VE, anchor='mm'); return s
 
 # 1 · gancho + enquete (texto em cima, rosto da Leila livre embaixo)
-b = fundo(H); L = recorte(GALPAO, W, 1150, fy=.15).convert('RGBA'); m = Image.new('L', L.size, 255); md = ImageDraw.Draw(m)
+b = fundo(H); L = recorte(GALPAO, W, 760, fy=.12).convert('RGBA'); m = Image.new('L', L.size, 255); md = ImageDraw.Draw(m)
 for y in range(220): md.line([(0, y), (W, y)], fill=int(255 * y / 220)); md.line([(0, L.height - 1 - y), (W, L.height - 1 - y)], fill=int(255 * y / 220))
-b.paste(L, (0, 560), m); logo(b, 50, 190); d = ImageDraw.Draw(b)
+b.paste(L, (0, 600), m); logo(b, 50, 190); d = ImageDraw.Draw(b)
 pil(d, W / 2, 270, 'LOJISTA,', AN(70), VERM, BR, 40)
 cola(b, branco('PARA DE PAGAR CARO', caber('PARA DE PAGAR CARO', AN, 110, 900)), W / 2, 400); cola(b, ouro('NO SEU ESTOQUE!', AN(130)), W / 2, 535)
 d = ImageDraw.Draw(b); pil(d, W / 2, 1150, '● VÍDEO NOVO NO FEED', F('Black', 38), VERM, BR, 34)
 pil(d, W / 2, 1250, 'responde: onde você compra seu estoque?', F('Black', 34), OURO, VE, 32); seta(d, 1305)
 salva(b, 'STORY-1-lojista-para-de-pagar-caro')
 
-# 2 · os 2 jeitos
-b = fundo(H); logo(b, 70, 220)
-cola(b, branco('2 JEITOS DE', AN(130)), W / 2, 330); cola(b, ouro('COMPRAR ESTOQUE', caber('COMPRAR ESTOQUE', AN, 140, 940)), W / 2, 480)
-cola(b, cartao('LEILÃO', 'dá lance · paga menos', OURO, 900, 230), W / 2, 760, -2)
-d = ImageDraw.Draw(b); d.text((W / 2, 930), 'lote fechado, com hora pra fechar', font=F('Black', 40), fill=BR, anchor='mm')
-cola(b, cartao('COMPRE AGORA', 'preço fixo · leva já', NEON, 900, 230), W / 2, 1140, 2)
-d = ImageDraw.Draw(b); d.text((W / 2, 1310), 'cargas que nem vão pra leilão', font=F('Black', 40), fill=BR, anchor='mm')
-r = RECORTE.copy(); r.thumbnail((380, 520)); b.alpha_composite(r, (W - r.width + 20, H - r.height - 140))
-pil(d, 430, 1640, 'qual é o da sua loja?  →', F('Black', 38), NEON, VE, 36)
+# 2 · os 2 jeitos (com espaço para a enquete "Leilão ou Compre agora?")
+b = fundo(H); logo(b, 50, 190)
+cola(b, branco('2 JEITOS DE', AN(120)), W / 2, 290); cola(b, ouro('COMPRAR ESTOQUE', caber('COMPRAR ESTOQUE', AN, 130, 940)), W / 2, 430)
+cola(b, cartao('LEILÃO', 'dá lance · paga menos', OURO, 860, 210), W / 2, 650, -2)
+d = ImageDraw.Draw(b); d.text((W / 2, 800), 'lote fechado, com hora pra fechar', font=F('Black', 38), fill=BR, anchor='mm')
+cola(b, cartao('COMPRE AGORA', 'preço fixo · leva já', NEON, 860, 210), W / 2, 980, 2)
+d = ImageDraw.Draw(b); d.text((W / 2, 1130), 'cargas que nem vão pra leilão', font=F('Black', 38), fill=BR, anchor='mm')
+pil(d, W / 2, 1250, 'vota: qual é o da sua loja?', F('Black', 34), OURO, VE, 32); seta(d, 1305)
 salva(b, 'STORY-2-dois-jeitos')
 
 # 3 · amanhã 15h + contagem regressiva
