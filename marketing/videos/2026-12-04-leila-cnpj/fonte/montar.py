@@ -35,7 +35,7 @@ LEG = [(0.1, 1.1, 'Tem *CNPJ?*'), (1.1, 2.7, 'Então presta atenção!'), (2.7, 
        (23.6, 29.4, 'Olha esse: *22 produtos*'), (29.4, 31.6, 'quase *R$ 10 mil* nas lojas'), (31.6, 35.2, 'lance a partir de *R$ 5.477*'), (35.2, 38.15, 'E tem carga que *nem vai pra leilão!*'),
        (38.15, 42.4, '*Preço fixo:* quem fechar primeiro leva'), (42.4, 45.05, 'Como essa: *93 guarda-roupas*'), (45.05, 46.95, 'Leilão: pra quem quer *pagar menos*'), (46.95, 49.5, 'Carga fechada: pra *estoque já*'),
        (49.5, 99, 'Liga pro seu *gerente de conta!*')]
-def quadro(t):
+def quadro_orig(t):
     ta = t - LEAD
     if ta < 8.5 or ta >= 45.0:
         b = leila(L1, D1, max(0, ta)) if ta < 8.5 else leila(L2, D2, ta - 44.98)
@@ -88,6 +88,30 @@ def card_cmp(t1, t2, cor):
 def mola(u):
     if u <= 0: return 0
     return 1 + 0.25 * np.exp(-6 * u) * np.sin(14 * u) if u > .12 else ease(u / .12)
+
+# 04/12 (Natália): sem "Tem CNPJ?". Abertura nova de 7,6 s, gancho de 3 s para o lojista; o resto do vídeo segue igual, adiantado 0,84 s.
+ABRE = 7.6; DESLOCA = 8.44 - ABRE
+L0, D0 = leila_frames('leila0')
+LEG0 = [(0.1, 2.6, 'Lojista, *para de pagar caro* no estoque!'), (2.6, 4.35, 'Amanhã, às *15h*'), (4.35, 9, '*15 lotes* vão a leilão aqui!')]
+def quadro(t):
+    ta = t - LEAD
+    if ta >= ABRE: return quadro_orig(t + DESLOCA)
+    b = leila(L0, D0, max(0, ta)); g = Image.new('RGBA', (W, H)); gd = ImageDraw.Draw(g)
+    for y in range(640): gd.line([(0, y), (W, y)], fill=(5, 34, 21, int(215 * (1 - y / 640))))
+    b.alpha_composite(g); sx = 12 * np.sin(ta * 60) * (1 - ease(ta / .5)) if ta < .5 else 0
+    if ta < 2.6:
+        cola(b, pill_img('LOJISTA,', AN(84), VERM, BR), W / 2 + sx, 140, -2, esc=max(.01, mola(ta - .1)))
+        if ta > .7: cola(b, branco_txt('PARA DE PAGAR CARO', AN(96)), W / 2 + sx, 290, esc=max(.01, mola(ta - .7)))
+        if ta > 1.85: cola(b, ouro_txt('NO SEU ESTOQUE!', AN(120)), W / 2 + sx, 420, esc=max(.01, mola(ta - 1.85)))
+    else:
+        cola(b, ouro_txt('AMANHÃ · 15H', AN(130)), W / 2, 200, esc=max(.01, mola(ta - 2.6)))
+        if ta > 4.35: cola(b, branco_txt('15 LOTES EM LEILÃO', AN(90)), W / 2, 350, esc=max(.01, mola(ta - 4.35)))
+    for a, z, tx in LEG0:
+        if a <= ta < z:
+            d = ImageDraw.Draw(b); f = F('Black', 48); w = d.textlength(tx.replace('*', ''), font=f) + 64
+            d.rounded_rectangle((W / 2 - w / 2, 1745, W / 2 + w / 2, 1845), 30, fill=VE + (240,), outline=NEON, width=4); rich(d, W / 2, 1795, tx, f)
+    return b
+DUR = 52.2; TOT = LEAD + DUR + 0.8
 if not os.environ.get('PREVIA'):
     n = int(TOT * FPS)
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', f'{C}/v.mp4'], stdin=subprocess.PIPE)
@@ -96,5 +120,5 @@ if not os.environ.get('PREVIA'):
     TR = '/home/user/leilonozap/public/sala/trilha-ultimo-minuto.mp3'
     fc = (f'[1:a]adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},volume=1.5,asplit=2[voz][sc];[2:a]volume=0.35,afade=t=in:d=0.3,afade=t=out:st={TOT - 1.0:.2f}:d=1.0[m];'
           f'[m][sc]sidechaincompress=threshold=0.02:ratio=10:attack=12:release=400[md];[voz][md]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]')
-    subprocess.run(f'ffmpeg -v error -y -i {C}/v.mp4 -i {C}/voz.mp3 -stream_loop -1 -i {TR} -filter_complex "{fc}" -map 0:v -map "[a]" -t {TOT:.2f} -c:v copy -c:a aac -b:a 192k -movflags +faststart "{OUT}/VIDEO-leila-cnpj-2-jeitos.mp4"', shell=True, check=True)
+    subprocess.run(f'ffmpeg -v error -y -i {C}/v.mp4 -i {C}/voz2.wav -stream_loop -1 -i {TR} -filter_complex "{fc}" -map 0:v -map "[a]" -t {TOT:.2f} -c:v copy -c:a aac -b:a 192k -movflags +faststart "{OUT}/VIDEO-leila-cnpj-2-jeitos.mp4"', shell=True, check=True)
     print('ok', round(TOT, 1))

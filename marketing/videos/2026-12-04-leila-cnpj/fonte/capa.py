@@ -12,7 +12,7 @@ b.paste(L, (0, 420), m); g = Image.new('RGBA', (W, H)); gd = ImageDraw.Draw(g)
 for y in range(H):
     a = max(0, (y - 1250) / 350); gd.line([(0, y), (W, y)], fill=(5, 34, 21, int(225 * min(1, a))))
 b.alpha_composite(g); d = ImageDraw.Draw(b)
-pil(d, W / 2, 300, 'TEM CNPJ?', AN(70), VERM, BR, 40)
+pil(d, W / 2, 300, 'LOJISTA, ATENÇÃO!', AN(64), VERM, BR, 40)
 cola(b, branco('2 JEITOS DE', AN(120)), W / 2, 430); cola(b, ouro('COMPRAR ESTOQUE', caber('COMPRAR ESTOQUE', AN, 130, 880)), W / 2, 565)
 for x, t1, t2, cor, ang in [(330, 'LEILÃO', 'dá lance · paga menos', OURO, -3), (750, 'COMPRE AGORA', 'preço fixo · leva já', NEON, 3)]:
     s = Image.new('RGBA', (400, 230)); sd = ImageDraw.Draw(s); sd.rounded_rectangle((0, 0, 399, 229), 40, fill=cor, outline=BR, width=6)
