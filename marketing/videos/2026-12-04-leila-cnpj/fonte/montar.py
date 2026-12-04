@@ -107,7 +107,7 @@ def mola(u):
     return 1 + 0.25 * np.exp(-6 * u) * np.sin(14 * u) if u > .12 else ease(u / .12)
 
 # 04/12 (Natália): sem "Tem CNPJ?". Abertura nova de 7,6 s, gancho de 3 s para o lojista; o resto do vídeo segue igual, adiantado 0,84 s.
-ABRE = 7.6; DESLOCA = 8.44 - ABRE
+ABRE = 7.6; DESLOCA = 1.16  # medido no áudio (correlação): o trecho após a abertura entra 1,16 s antes da marcação original
 L0, D0 = leila_frames('leila0')
 LEG0 = [(0.1, 2.6, 'Lojista, *para de pagar caro* no estoque!'), (2.6, 4.35, 'Amanhã, às *15h*'), (4.35, 9, '*15 lotes* vão a leilão aqui!')]
 def quadro(t):
