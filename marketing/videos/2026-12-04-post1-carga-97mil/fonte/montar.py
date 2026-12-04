@@ -7,7 +7,7 @@ import os, json, subprocess
 BASE = '/home/user/Leil-onozaplivoo/marketing/videos/2026-12-04-leila-cnpj/fonte/montar.py'
 _meu = os.path.abspath(__file__); _previa = os.environ.get('PREVIA', '')
 __file__ = BASE; os.environ['PREVIA'] = '1'; exec(open(BASE).read()); __file__ = _meu; os.environ['PREVIA'] = _previa
-AQ = os.path.dirname(_meu); OUT = os.path.dirname(AQ); C = '/tmp/claude-0/-home-user/0ed67ded-c847-5a23-a4f2-d97436f79693/scratchpad/cnpj'
+AQ = '/home/user/Leil-onozaplivoo/marketing/videos/2026-12-04-post1-carga-97mil/fonte'; OUT = os.path.dirname(AQ); C = '/tmp/claude-0/-home-user/0ed67ded-c847-5a23-a4f2-d97436f79693/scratchpad/cnpj'
 LEAD = 0.3; DUR = 23.9; TOT = LEAD + DUR + 2.2
 LP, DP = leila_frames('leila_p1')
 SL3 = Image.open('/home/user/Leil-onozaplivoo/marketing/semana-2026-11-30/carrossel-93-guarda-roupas/3-e-ainda-vem-mais.jpg').convert('RGB')
