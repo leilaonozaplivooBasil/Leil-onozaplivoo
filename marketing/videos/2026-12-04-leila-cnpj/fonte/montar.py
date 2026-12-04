@@ -77,7 +77,7 @@ def quadro_orig(t):
     else:
         a, z, g, i0, i1 = next(s for s in SEG if s[0] <= ta < s[1]); k = (ta - a) / (z - a); i = int(round(i0 + (i1 - i0) * k))
         im = tela_lote(i, g) if g in ('g3', 'g6') else fr(g, i)
-        cola(b, celular(im, 740, 1290), W / 2 - 60, 1075)
+        cola(b, celular(im, 740, 1290), W / 2, 1075)
         if ta < 14.15: tit, u0 = ('LOTES FECHADOS', 'DE GRANDES VAREJISTAS'), 8.5
         elif ta < 17.7: tit, u0 = ('LANCES A PARTIR', 'DE R$ 2.241'), 14.15
         elif ta < 20.3: tit, u0 = ('LINK DA BIO', '› TOCA EM LUCRE'), 17.7
@@ -92,7 +92,7 @@ def quadro_orig(t):
         d = ImageDraw.Draw(b); d.text((W / 2, 1735), 'devoluções de loja · podem vir com avaria · vendidos no estado', font=F('Bold', 24), fill=MENTA, anchor='mm')
         leiloeiro_l(b, ta)
     legenda(b, ta); return b
-LEILA_MINI = Image.open(f'{C}/leila-mini.png').convert('RGBA') if os.path.exists(f'{C}/leila-mini.png') else None
+LEILA_MINI = None  # Natália 04/12: sem a Leila parada no canto; nas partes do site a voz dela narra por cima da tela
 def leiloeiro_l(b, ta):
     if LEILA_MINI is None: return
     bob = 6 * np.sin(ta * 4); b.alpha_composite(LEILA_MINI, (W - LEILA_MINI.width + 30, int(H - LEILA_MINI.height - 190 + bob)))  # recorte limpo, sem borda (João 04/12)
